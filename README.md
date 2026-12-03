@@ -11,7 +11,7 @@ It runs a short interview on **where you are, what you want and what you know**.
 A Google Gemini counsellor explains the plan and answers follow-up questions, grounded only in your results.
 
 ![CI](https://github.com/dasuviveksai-stack/careeros/actions/workflows/ci.yml/badge.svg)
-· Python 3.9–3.12 · Flask · vanilla JS · 106 Python and 13 JS tests · 97% coverage
+· Python 3.9–3.13 · Flask · vanilla JS · 106 Python and 13 JS tests · 97% coverage
 · 54-case benchmark across 54 domains, every case at 100/100 · CSP-strict, accessible UI
 
 > **Quick look:** run it and open `http://127.0.0.1:8000/?demo` to see a complete plan for a sample BiPC student.
@@ -263,7 +263,7 @@ On the last full run (24 students), **all automated checks passed for every stud
 | **Code quality** | Data (vocab, courses, careers) is separate from logic (engine) and transport (routes). Pure, typed functions and frozen dataclasses. Named constants. Ruff with a strict rule set |
 | **Security** | See below and [`SECURITY.md`](SECURITY.md) |
 | **Efficiency** | Two runtime dependencies. Scoring 50 careers takes a few milliseconds. AI summaries are cached (LRU + TTL); failures aren't cached. Timeouts, bounded retries and honouring Retry-After. No front-end build. Repo well under 1 MB |
-| **Testing** | 106 pytest tests: validation edge cases, reachability from every stage, each fit component, constraints, goal parsing, plan structure, what-if, knowledge-base integrity, per-case benchmark gate, fuzzing, Gemini client (mocked success, retry, timeout), offline intents, routes (400/413/429/404), cache, rate limiter, proxy, HSTS, static accessibility and CSP checks. Plus 13 JS tests for the interview logic. CI covers Python 3.9 and 3.12 with a 90% coverage gate |
+| **Testing** | 106 pytest tests: validation edge cases, reachability from every stage, each fit component, constraints, goal parsing, plan structure, what-if, knowledge-base integrity, per-case benchmark gate, fuzzing, Gemini client (mocked success, retry, timeout), offline intents, routes (400/413/429/404), cache, rate limiter, proxy, HSTS, static accessibility and CSP checks. Plus 13 JS tests for the interview logic. CI covers Python 3.11, 3.12 and 3.13 (also verified locally on 3.9) with a 90% coverage gate |
 | **Accessibility** | See below |
 
 **Security details:**
