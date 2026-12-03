@@ -12,11 +12,25 @@ line-length = 120
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "S", "C4", "RET", "PL"]
-ignore = ["PLR0913", "PLR2004", "PLR0912", "PLR0915"]
+select = [
+    "E", "F", "W", "I", "B", "UP", "SIM", "S", "C4", "RET", "PL", "C90", "N", "PTH", "PERF", "PIE", "RUF",
+    "D", "ANN", "TRY", "FBT", "ARG", "ERA", "T20",
+]
+ignore = [
+    "D105", "D107",         # magic methods and __init__ are documented by their class
+    "D203", "D213",         # pick one docstring layout (D211 + D212)
+    "D401",                 # docstrings describe what a function returns ("The best open route...")
+    "TRY003",               # short, specific exception messages are clearer than one class per message
+    "RUF001", "RUF002",     # en dashes and arrows are intended typography in user-facing text
+    "ANN401",               # validators accept untrusted JSON, which is genuinely Any until checked
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "S105", "S106", "PLR2004", "S310"]
+"tests/*" = ["S101", "S105", "S106", "PLR2004", "S310", "D", "ANN", "FBT", "ARG"]
+"evals/*" = ["T20", "D", "ANN"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -30,6 +44,14 @@ branch = true
 fail_under = 90
 show_missing = true
 
+[tool.mypy]
+python_version = "3.9"
+strict = true
+files = ["app"]
+
 [tool.setuptools]
 packages = ["app"]
 py-modules = ["wsgi"]
+
+[tool.setuptools.package-data]
+app = ["data/*.json"]

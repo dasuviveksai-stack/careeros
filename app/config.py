@@ -22,6 +22,8 @@ def load_dotenv(path: Path) -> None:
 
 @dataclass(frozen=True)
 class Config:
+    """Runtime settings. Secrets come only from the environment, never from code."""
+
     gemini_api_key: str
     gemini_model: str
     rate_limit_capacity: int
@@ -31,6 +33,7 @@ class Config:
 
     @classmethod
     def from_env(cls) -> Config:
+        """Settings from environment variables, after loading a local .env file if present."""
         load_dotenv(Path(__file__).resolve().parent.parent / ".env")
         return cls(
             gemini_api_key=os.environ.get("GEMINI_API_KEY", ""),

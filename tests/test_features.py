@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from app import create_app, engine, vocab
+from app import create_app, engine, scoring, vocab
 from app.careers import CAREERS
 from app.config import Config
 from app.courses import COURSES, resolve
@@ -43,11 +43,11 @@ def test_every_vocab_course_exists_in_catalogue():
 def test_every_starting_point_has_open_routes():
     for level in vocab.LEVELS:
         if level not in COURSE_FIELD:
-            assert len(engine.rank(parse_profile({"level": level}))) == len(CAREERS)
+            assert len(scoring.rank(parse_profile({"level": level}))) == len(CAREERS)
             continue
         key, options = COURSE_FIELD[level]
         for course in options:
-            assert len(engine.rank(parse_profile({"level": level, key: course}))) >= 8, (level, course)
+            assert len(scoring.rank(parse_profile({"level": level, key: course}))) >= 8, (level, course)
 
 
 # --- benchmark gates -------------------------------------------------------------------------------------

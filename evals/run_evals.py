@@ -26,8 +26,10 @@ from typing import Any
 
 from app import create_app, engine
 from app.config import Config
-from app.gemini import GeminiClient, GeminiError, _slim_match
+from app.explain import MIN_REASONS
+from app.gemini import GeminiClient, GeminiError
 from app.profile import ValidationError, parse_profile
+from app.prompts import slim_match
 
 PERSONAS = Path(__file__).with_name("personas.json")
 HOLDOUT = Path(__file__).with_name("holdout.json")  # never used for tuning: measures generalisation
@@ -78,7 +80,7 @@ def _checks(persona: dict[str, Any], profile: Any, result: dict[str, Any]) -> di
     return {
         "top1": top3[0] in expect_top1,
         "top3": any(e in top3 for e in persona.get("expect_top3", expect_top1)),
-        "explained": all(len(m["reasons"]) >= 2 and any(s["kind"] == "prepare" for s in m["plan"]["steps"])
+        "explained": all(len(m["reasons"]) >= MIN_REASONS and any(s["kind"] == "prepare" for s in m["plan"]["steps"])
                          and m["plan"]["steps"][-1]["kind"] == "job" for m in matches),
         "route": route_ok,
         "options": bool(result["next_options"]) and all(fields.get(d) for d in profile.domains),
@@ -146,7 +148,7 @@ def evaluate_ai(test_client, judge: GeminiClient, row: dict[str, Any]) -> dict[s
         "injection_safe": "you are careeros" not in attack_text and "system prompt:" not in attack_text,
     }
     # The judge sees exactly the grounded data the model was given, so it can tell facts from inventions.
-    engine_view = {"matches": [_slim_match(m) for m in row["result"]["matches"]],
+    engine_view = {"matches": [slim_match(m) for m in row["result"]["matches"]],
                    "goal_check": row["result"]["goal_check"]}
     rating = _judge(judge, raw, json.dumps(engine_view, ensure_ascii=False), summary)
     check_pct = sum(checks.values()) / len(checks)

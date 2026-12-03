@@ -26,6 +26,9 @@ from .vocab import (
 )
 
 MAX_TEXT = 300
+MAX_ECHO = 30  # characters of rejected input echoed back in an error message
+MIN_RATING, MAX_RATING = 1, 5
+SINGULAR = {"domains": "domain", "activities": "activity", "priorities": "priority", "environments": "environment"}
 _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 _WHITESPACE = re.compile(r"\s+")
 
@@ -39,10 +42,13 @@ COURSE_FIELD: dict[str, tuple[str, dict[str, str]]] = {
 }
 
 
+COURSE_SUFFIX = {"group": " (Intermediate)", "branch": " diploma", "trade": " ITI trade", "degree": ""}
+
+
 class ValidationError(ValueError):
     """Raised when input fails validation. Messages are safe to show users."""
 
-    def __init__(self, errors: list[str]):
+    def __init__(self, errors: list[str]) -> None:
         super().__init__("; ".join(errors))
         self.errors = errors
 
@@ -57,6 +63,8 @@ def clean_text(value: Any, max_len: int) -> str:
 
 @dataclass(frozen=True)
 class UserProfile:
+    """A validated student: where they are, what they want, what they know and their limits."""
+
     level: str
     status: str = "completed"
     course: str = ""                         # current / last course id ("" for Class 10)
@@ -71,49 +79,89 @@ class UserProfile:
     goal: str = ""
 
     def rating(self, skill: str) -> int:
+        """Self-rating for a subject or strength (1-5), defaulting to average."""
         return (self.skills or {}).get(skill, DEFAULT_RATING)
 
+    @property
+    def course_label(self) -> str:
+        """Human-readable name of the student's current or last course, e.g. 'BiPC – ... (Intermediate)'."""
+        if not self.course:
+            return LEVELS[self.level]
+        key, options = COURSE_FIELD[self.level]
+        return options[self.course] + COURSE_SUFFIX[key]
+
     def to_dict(self) -> dict[str, Any]:
+        """Plain-JSON form (tuples become lists), used for prompts and cache keys."""
         data = asdict(self)
         for key in ("domains", "activities", "priorities", "environments"):
             data[key] = list(data[key])
         return data
 
 
-def _int_in_range(value: Any, low: int, high: int) -> int:
+def _rating(value: Any) -> int | None:
+    """A 1-5 rating from a number or numeric string, or None when it isn't one."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
-        raise ValueError
+        return None
     try:
         number = int(float(value))
-    except OverflowError as exc:  # e.g. "inf"
-        raise ValueError from exc
-    if not low <= number <= high:
-        raise ValueError
-    return number
+    except (ValueError, OverflowError):  # "abc", "nan", "inf"
+        return None
+    return number if MIN_RATING <= number <= MAX_RATING else None
 
 
 def _choice(data: dict[str, Any], key: str, options: dict[str, str], default: str, errors: list[str]) -> str:
+    """One allowed option for `key`, recording an error (and using the default) when it isn't."""
     value = data.get(key, default)
-    if value not in options:
-        errors.append(f"'{key}' must be one of: {', '.join(options)}.")
-        return default
-    return value
+    if isinstance(value, str) and value in options:
+        return value
+    errors.append(f"'{key}' must be one of: {', '.join(options)}.")
+    return default
 
 
 def _multi(data: dict[str, Any], key: str, options: dict[str, str], errors: list[str]) -> tuple[str, ...]:
+    """Distinct allowed options for `key`, in the order chosen, up to that question's limit."""
     raw = data.get(key, [])
     if not isinstance(raw, list):
         errors.append(f"'{key}' must be a list.")
         return ()
     chosen: list[str] = []
     for item in raw:
-        if item not in options:
-            errors.append(f"Unknown {key[:-1] if key.endswith('s') else key} '{clean_text(item, 30)}'.")
+        if not isinstance(item, str) or item not in options:
+            errors.append(f"Unknown {SINGULAR[key]} '{clean_text(item, MAX_ECHO)}'.")
         elif item not in chosen:
             chosen.append(item)
     if len(chosen) > LIMITS[key]:
         errors.append(f"Choose at most {LIMITS[key]} {key}.")
     return tuple(chosen)
+
+
+def _course(data: dict[str, Any], level: str, errors: list[str]) -> str:
+    """The group, branch, trade or degree that the level requires ('' for Class 10)."""
+    if level not in COURSE_FIELD:
+        return ""
+    key, options = COURSE_FIELD[level]
+    if data.get(key) is None:
+        errors.append(f"'{key}' is required when level is '{level}'.")
+        return ""
+    return _choice(data, key, options, "", errors)
+
+
+def _skills(data: dict[str, Any], errors: list[str]) -> dict[str, int]:
+    """Every subject and strength rated 1-5; anything not rated counts as average."""
+    skills = dict.fromkeys(SKILLS, DEFAULT_RATING)
+    raw = data.get("skills", {})
+    if not isinstance(raw, dict):
+        errors.append("'skills' must be an object of skill -> rating (1-5).")
+        return skills
+    for key, value in raw.items():
+        rating = _rating(value)
+        if key not in SKILLS:
+            errors.append(f"Unknown skill '{clean_text(key, MAX_ECHO)}'.")
+        elif rating is None:
+            errors.append(f"Skill '{key}' must be a number from {MIN_RATING} to {MAX_RATING}.")
+        else:
+            skills[key] = rating
+    return skills
 
 
 def parse_profile(data: Any) -> UserProfile:
@@ -126,42 +174,16 @@ def parse_profile(data: Any) -> UserProfile:
         errors.append("'level' is required.")
     level = _choice(data, "level", LEVELS, "class10", errors)
 
-    status = "completed"
-    if level in LEVELS_WITH_STATUS:
-        status = _choice(data, "status", STATUSES, "completed", errors)
-
-    course = ""
-    if level in COURSE_FIELD:
-        key, options = COURSE_FIELD[level]
-        if data.get(key) is None:
-            errors.append(f"'{key}' is required when level is '{level}'.")
-        else:
-            course = _choice(data, key, options, "", errors)
-
-    skills: dict[str, int] = dict.fromkeys(SKILLS, DEFAULT_RATING)
-    raw_skills = data.get("skills", {})
-    if not isinstance(raw_skills, dict):
-        errors.append("'skills' must be an object of skill -> rating (1-5).")
-    else:
-        for key, value in raw_skills.items():
-            if key not in SKILLS:
-                errors.append(f"Unknown skill '{clean_text(key, 30)}'.")
-                continue
-            try:
-                skills[key] = _int_in_range(value, 1, 5)
-            except (ValueError, TypeError):
-                errors.append(f"Skill '{key}' must be a number from 1 to 5.")
-
     profile = UserProfile(
         level=level,
-        status=status,
-        course=course,
+        status=_choice(data, "status", STATUSES, "completed", errors) if level in LEVELS_WITH_STATUS else "completed",
+        course=_course(data, level, errors),
         marks=_choice(data, "marks", MARKS, "unknown", errors),
         domains=_multi(data, "domains", DOMAINS, errors),
         activities=_multi(data, "activities", ACTIVITIES, errors),
         priorities=_multi(data, "priorities", PRIORITIES, errors),
         environments=_multi(data, "environments", ENVIRONMENTS, errors),
-        skills=skills,
+        skills=_skills(data, errors),
         study_years=_choice(data, "study_years", STUDY_YEARS, "long", errors),
         budget=_choice(data, "budget", BUDGETS, "medium", errors),
         goal=clean_text(data.get("goal", ""), MAX_TEXT),

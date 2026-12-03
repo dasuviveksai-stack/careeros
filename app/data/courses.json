@@ -1,0 +1,762 @@
+[
+  {
+    "id": "inter_mpc",
+    "name": "Intermediate MPC (Maths, Physics, Chemistry)",
+    "level": 1,
+    "years": 2,
+    "entrance": "",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Strengthen Class 10 maths and physics; start JEE/EAPCET foundation practice."
+  },
+  {
+    "id": "inter_bipc",
+    "name": "Intermediate BiPC (Biology, Physics, Chemistry)",
+    "level": 1,
+    "years": 2,
+    "entrance": "",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Read NCERT Biology and Chemistry closely; start NEET foundation practice."
+  },
+  {
+    "id": "inter_mec",
+    "name": "Intermediate MEC (Maths, Economics, Commerce)",
+    "level": 1,
+    "years": 2,
+    "entrance": "",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Learn accounting basics and practise commercial maths."
+  },
+  {
+    "id": "inter_cec",
+    "name": "Intermediate CEC (Civics, Economics, Commerce)",
+    "level": 1,
+    "years": 2,
+    "entrance": "",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Read a newspaper daily and learn accounting and economics basics."
+  },
+  {
+    "id": "inter_hec",
+    "name": "Intermediate HEC (History, Economics, Civics)",
+    "level": 1,
+    "years": 2,
+    "entrance": "",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Build a daily reading and note-making habit; follow current affairs."
+  },
+  {
+    "id": "dip_cse",
+    "name": "Diploma in Computer Engineering",
+    "level": 1,
+    "years": 3,
+    "entrance": "Polytechnic entrance (e.g. POLYCET)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise POLYCET maths; learn basic programming with free online courses."
+  },
+  {
+    "id": "dip_ece",
+    "name": "Diploma in Electronics & Communication",
+    "level": 1,
+    "years": 3,
+    "entrance": "Polytechnic entrance (e.g. POLYCET)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise POLYCET maths and physics; build simple circuits with a starter kit."
+  },
+  {
+    "id": "dip_eee",
+    "name": "Diploma in Electrical & Electronics",
+    "level": 1,
+    "years": 3,
+    "entrance": "Polytechnic entrance (e.g. POLYCET)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise POLYCET maths and physics; learn basic electrical safety and wiring."
+  },
+  {
+    "id": "dip_mech",
+    "name": "Diploma in Mechanical Engineering",
+    "level": 1,
+    "years": 3,
+    "entrance": "Polytechnic entrance (e.g. POLYCET)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise POLYCET maths and physics; spend time in a workshop or garage."
+  },
+  {
+    "id": "dip_civil",
+    "name": "Diploma in Civil Engineering",
+    "level": 1,
+    "years": 3,
+    "entrance": "Polytechnic entrance (e.g. POLYCET)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise POLYCET maths; visit construction sites and learn basic drawing."
+  },
+  {
+    "id": "dip_auto",
+    "name": "Diploma in Automobile Engineering",
+    "level": 1,
+    "years": 3,
+    "entrance": "Polytechnic entrance (e.g. POLYCET)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise POLYCET maths; learn how engines and EVs work with free videos."
+  },
+  {
+    "id": "iti_electrician",
+    "name": "ITI – Electrician trade",
+    "level": 1,
+    "years": 2,
+    "entrance": "ITI admission (merit)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Learn basic electrical safety and practise simple wiring under supervision."
+  },
+  {
+    "id": "iti_mechanic",
+    "name": "ITI – Fitter / Mechanic trade",
+    "level": 1,
+    "years": 2,
+    "entrance": "ITI admission (merit)",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Spend time in a workshop and learn to use basic hand tools safely."
+  },
+  {
+    "id": "nios_12",
+    "name": "Class 12 through open schooling (NIOS / State Open School)",
+    "level": 1,
+    "years": 1.5,
+    "entrance": "Open admission",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Register with NIOS or your State Open School and pick subjects that match the course you want next."
+  },
+  {
+    "id": "btech_cse",
+    "name": "B.Tech Computer Science",
+    "level": 2,
+    "years": 4,
+    "entrance": "JEE Main / State EAPCET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise JEE/EAPCET maths daily and learn Python basics."
+  },
+  {
+    "id": "btech_ece",
+    "name": "B.Tech Electronics & Communication",
+    "level": 2,
+    "years": 4,
+    "entrance": "JEE Main / State EAPCET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise JEE/EAPCET physics and maths; build an Arduino project."
+  },
+  {
+    "id": "btech_eee",
+    "name": "B.Tech Electrical & Electronics",
+    "level": 2,
+    "years": 4,
+    "entrance": "JEE Main / State EAPCET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise JEE/EAPCET physics and maths, especially electricity and magnetism."
+  },
+  {
+    "id": "btech_mech",
+    "name": "B.Tech Mechanical Engineering",
+    "level": 2,
+    "years": 4,
+    "entrance": "JEE Main / State EAPCET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise JEE/EAPCET physics (mechanics) and learn a free CAD tool."
+  },
+  {
+    "id": "btech_civil",
+    "name": "B.Tech Civil Engineering",
+    "level": 2,
+    "years": 4,
+    "entrance": "JEE Main / State EAPCET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise JEE/EAPCET maths and learn basic engineering drawing."
+  },
+  {
+    "id": "barch",
+    "name": "B.Arch (Architecture)",
+    "level": 2,
+    "years": 5,
+    "entrance": "NATA / JEE Main Paper 2",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise sketching daily and solve NATA aptitude papers."
+  },
+  {
+    "id": "bsc_science",
+    "name": "B.Sc (Maths, Physics, Chemistry or Statistics)",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Revise Class 12 maths and science; prepare for CUET-UG."
+  },
+  {
+    "id": "bsc_life",
+    "name": "B.Sc Life Sciences (Biotech, Microbiology, Zoology)",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Revise Class 12 biology and chemistry; prepare for CUET-UG."
+  },
+  {
+    "id": "bca",
+    "name": "BCA (Computer Applications)",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Learn programming basics with free courses such as CS50 or freeCodeCamp."
+  },
+  {
+    "id": "mbbs",
+    "name": "MBBS",
+    "level": 2,
+    "years": 5.5,
+    "entrance": "NEET-UG",
+    "cost": "high",
+    "competitive": 2,
+    "prep": "Take timed NEET mock tests weekly and analyse every mistake."
+  },
+  {
+    "id": "bds",
+    "name": "BDS (Dental Surgery)",
+    "level": 2,
+    "years": 5,
+    "entrance": "NEET-UG",
+    "cost": "high",
+    "competitive": 2,
+    "prep": "Take timed NEET mock tests weekly; NCERT Biology is the core."
+  },
+  {
+    "id": "bpharm",
+    "name": "B.Pharm (Pharmacy)",
+    "level": 2,
+    "years": 4,
+    "entrance": "State EAPCET / merit",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Strengthen organic chemistry and practise EAPCET papers."
+  },
+  {
+    "id": "bsc_nursing",
+    "name": "B.Sc Nursing",
+    "level": 2,
+    "years": 4,
+    "entrance": "State nursing entrance / NEET (some states)",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Revise biology and volunteer at a clinic or health camp."
+  },
+  {
+    "id": "bpt",
+    "name": "BPT (Physiotherapy)",
+    "level": 2,
+    "years": 4.5,
+    "entrance": "State entrance / merit",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Revise human anatomy in biology and stay physically active."
+  },
+  {
+    "id": "bsc_allied",
+    "name": "B.Sc Medical Lab Technology / Radiology",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / state entrance",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Revise biology and chemistry practicals."
+  },
+  {
+    "id": "bvsc",
+    "name": "B.V.Sc & A.H. (Veterinary Science)",
+    "level": 2,
+    "years": 5.5,
+    "entrance": "NEET-UG / state quota",
+    "cost": "medium",
+    "competitive": 2,
+    "prep": "Take NEET mock tests and spend time with animals at a shelter or farm."
+  },
+  {
+    "id": "bsc_agri",
+    "name": "B.Sc Agriculture",
+    "level": 2,
+    "years": 4,
+    "entrance": "State EAPCET / ICAR AIEEA",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Revise biology and chemistry; visit a farm or Krishi Vigyan Kendra."
+  },
+  {
+    "id": "bsc_nutrition",
+    "name": "B.Sc Nutrition & Dietetics",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Learn food groups and basic human physiology."
+  },
+  {
+    "id": "bcom",
+    "name": "B.Com",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Practise accounting problems and read business news."
+  },
+  {
+    "id": "bba",
+    "name": "BBA",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / IPMAT / CUET-UG",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Read business news and practise quantitative aptitude."
+  },
+  {
+    "id": "ba_eco",
+    "name": "BA Economics",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Read economics news and revise maths."
+  },
+  {
+    "id": "ba_humanities",
+    "name": "BA (English, History or Political Science)",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Read widely and write a short essay every week."
+  },
+  {
+    "id": "ba_psych",
+    "name": "BA / B.Sc Psychology",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Read introductory psychology and volunteer with a helpline or NGO."
+  },
+  {
+    "id": "ba_journalism",
+    "name": "BA Journalism & Mass Communication",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Write for your school or college magazine and follow the news daily."
+  },
+  {
+    "id": "ballb",
+    "name": "BA LLB (5-year integrated law)",
+    "level": 2,
+    "years": 5,
+    "entrance": "CLAT / AILET / State LAWCET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise CLAT legal reasoning and reading comprehension daily."
+  },
+  {
+    "id": "bdes",
+    "name": "B.Des (Design – UI/UX, product, communication)",
+    "level": 2,
+    "years": 4,
+    "entrance": "NID DAT / UCEED",
+    "cost": "high",
+    "competitive": 2,
+    "prep": "Sketch daily and build a small portfolio; solve UCEED/NID past papers."
+  },
+  {
+    "id": "bfd",
+    "name": "B.Des Fashion Design",
+    "level": 2,
+    "years": 4,
+    "entrance": "NIFT entrance",
+    "cost": "high",
+    "competitive": 1,
+    "prep": "Sketch outfits daily and build a fashion portfolio; solve NIFT past papers."
+  },
+  {
+    "id": "b_interior",
+    "name": "B.Sc / B.Des Interior Design",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / design aptitude test",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Sketch room layouts and learn a free 3D tool such as SketchUp."
+  },
+  {
+    "id": "bsc_animation",
+    "name": "B.Sc Animation & VFX",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / portfolio",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Practise drawing and learn Blender (free) to make a short animation."
+  },
+  {
+    "id": "bfa",
+    "name": "BFA (Fine Arts)",
+    "level": 2,
+    "years": 4,
+    "entrance": "Merit / art aptitude test",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Draw or paint daily and keep a sketchbook portfolio."
+  },
+  {
+    "id": "bhm",
+    "name": "BHM (Hotel Management)",
+    "level": 2,
+    "years": 4,
+    "entrance": "NCHM JEE",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise NCHM JEE aptitude and English; try cooking and event volunteering."
+  },
+  {
+    "id": "bsw",
+    "name": "BSW (Social Work)",
+    "level": 2,
+    "years": 3,
+    "entrance": "Merit / CUET-UG",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Volunteer with an NGO and keep a reflection journal."
+  },
+  {
+    "id": "bpes",
+    "name": "B.P.E.S (Physical Education & Sports)",
+    "level": 2,
+    "years": 3,
+    "entrance": "Physical fitness test + merit",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Train daily in your sport and keep a fitness log."
+  },
+  {
+    "id": "ca",
+    "name": "Chartered Accountancy (CA Foundation → Intermediate → Final)",
+    "level": 2,
+    "years": 4.5,
+    "entrance": "ICAI CA exams",
+    "cost": "low",
+    "competitive": 2,
+    "prep": "Register for CA Foundation and practise accounting and business maths daily."
+  },
+  {
+    "id": "nda",
+    "name": "NDA (National Defence Academy) + service academy",
+    "level": 2,
+    "years": 4,
+    "entrance": "UPSC NDA exam + SSB interview",
+    "cost": "low",
+    "competitive": 2,
+    "prep": "Solve NDA maths and GAT papers and train for running, push-ups and endurance."
+  },
+  {
+    "id": "cpl",
+    "name": "Commercial Pilot Licence (CPL) training",
+    "level": 2,
+    "years": 2,
+    "entrance": "DGCA exams + Class 1 medical",
+    "cost": "high",
+    "competitive": 1,
+    "prep": "Revise physics and maths and get a DGCA Class 2 medical check early."
+  },
+  {
+    "id": "merchant_navy",
+    "name": "B.Sc Nautical Science / Marine Engineering",
+    "level": 2,
+    "years": 3,
+    "entrance": "IMU-CET",
+    "cost": "high",
+    "competitive": 1,
+    "prep": "Revise physics and maths, and learn to swim if you can't."
+  },
+  {
+    "id": "cert_aviation",
+    "name": "Aviation & hospitality diploma (cabin crew)",
+    "level": 2,
+    "years": 1,
+    "entrance": "Interview + grooming",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Practise spoken English and customer-service roleplays."
+  },
+  {
+    "id": "mba",
+    "name": "MBA",
+    "level": 3,
+    "years": 2,
+    "entrance": "CAT / XAT / State ICET",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Practise CAT quant and reading daily."
+  },
+  {
+    "id": "upsc",
+    "name": "UPSC Civil Services preparation",
+    "level": 3,
+    "years": 2,
+    "entrance": "UPSC CSE (Prelims, Mains, Interview)",
+    "cost": "low",
+    "competitive": 2,
+    "prep": "Read NCERTs (Class 6–12) and one newspaper daily; make notes against the UPSC syllabus."
+  },
+  {
+    "id": "ssc_exam",
+    "name": "SSC / State PSC exam preparation",
+    "level": 3,
+    "years": 1,
+    "entrance": "SSC CGL / State PSC Group exams",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Solve previous SSC/PSC papers and practise reasoning and quant daily."
+  },
+  {
+    "id": "bank_exam",
+    "name": "Bank exam preparation",
+    "level": 3,
+    "years": 1,
+    "entrance": "IBPS / SBI PO & Clerk",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Practise quant, reasoning and English with daily mock tests."
+  },
+  {
+    "id": "cds_afcat",
+    "name": "CDS / AFCAT + officer training",
+    "level": 3,
+    "years": 1.5,
+    "entrance": "CDS / AFCAT + SSB interview",
+    "cost": "low",
+    "competitive": 2,
+    "prep": "Solve CDS/AFCAT papers and train for physical fitness."
+  },
+  {
+    "id": "bed",
+    "name": "B.Ed",
+    "level": 3,
+    "years": 2,
+    "entrance": "B.Ed entrance + CTET/TET",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Tutor younger students and solve CTET papers."
+  },
+  {
+    "id": "msc",
+    "name": "M.Sc / M.A. (postgraduate)",
+    "level": 3,
+    "years": 2,
+    "entrance": "IIT JAM / CUET-PG",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Revise core subjects and solve IIT JAM / CUET-PG papers."
+  },
+  {
+    "id": "phd",
+    "name": "PhD",
+    "level": 3,
+    "years": 4,
+    "entrance": "CSIR/UGC-NET, GATE",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Read research papers in your area."
+  },
+  {
+    "id": "ma_psych",
+    "name": "M.A. / M.Sc Psychology",
+    "level": 3,
+    "years": 2,
+    "entrance": "CUET-PG / merit",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Read introductory clinical and counselling psychology."
+  },
+  {
+    "id": "ma_eco",
+    "name": "M.A. Economics",
+    "level": 3,
+    "years": 2,
+    "entrance": "CUET-PG / university entrance",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Practise micro- and macro-economics problems."
+  },
+  {
+    "id": "llb",
+    "name": "LLB (3-year, after any degree)",
+    "level": 3,
+    "years": 3,
+    "entrance": "State LAWCET / DU LLB",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Practise legal reasoning and read landmark judgment summaries."
+  },
+  {
+    "id": "pg_net",
+    "name": "Postgraduate degree + UGC-NET",
+    "level": 3,
+    "years": 2.5,
+    "entrance": "CUET-PG, then UGC-NET",
+    "cost": "low",
+    "competitive": 1,
+    "prep": "Choose your subject and solve UGC-NET Paper 1 questions."
+  },
+  {
+    "id": "cert_coding",
+    "name": "Full-stack development course / bootcamp",
+    "level": 3,
+    "years": 1,
+    "entrance": "Online courses",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Start CS50 or The Odin Project and push code to GitHub daily."
+  },
+  {
+    "id": "cert_data",
+    "name": "Data science & AI certification",
+    "level": 3,
+    "years": 1,
+    "entrance": "Online / university certificate",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Learn Python, SQL and statistics; complete one Kaggle notebook."
+  },
+  {
+    "id": "cert_cyber",
+    "name": "Cybersecurity certification (Security+ / CEH)",
+    "level": 3,
+    "years": 1,
+    "entrance": "Certification exam",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Start TryHackMe's Pre-Security path."
+  },
+  {
+    "id": "cert_digital_marketing",
+    "name": "Digital marketing certification (Google, Meta, HubSpot)",
+    "level": 3,
+    "years": 0.5,
+    "entrance": "Online",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Complete Google Digital Garage and run a small social media page."
+  },
+  {
+    "id": "cert_design",
+    "name": "UI/UX design course",
+    "level": 3,
+    "years": 1,
+    "entrance": "Online / design school",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Learn Figma and redesign three app screens."
+  },
+  {
+    "id": "pg_design",
+    "name": "M.Des / PG Diploma in Design (NID, NIFT)",
+    "level": 3,
+    "years": 2,
+    "entrance": "NID DAT (PG) / NIFT PG entrance",
+    "cost": "high",
+    "competitive": 1,
+    "prep": "Build a portfolio of 10–15 pieces and solve NID/NIFT PG past papers."
+  },
+  {
+    "id": "cert_art",
+    "name": "Illustration / digital art course + portfolio",
+    "level": 3,
+    "years": 0.5,
+    "entrance": "Portfolio",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Draw daily and post a portfolio of your best 15 pieces online."
+  },
+  {
+    "id": "cert_animation",
+    "name": "Animation & VFX diploma",
+    "level": 3,
+    "years": 1,
+    "entrance": "Portfolio / interview",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Learn Blender (free) and finish a short animated scene."
+  },
+  {
+    "id": "pg_journalism",
+    "name": "PG Diploma in Journalism (e.g. IIMC)",
+    "level": 3,
+    "years": 1,
+    "entrance": "IIMC / university entrance",
+    "cost": "medium",
+    "competitive": 1,
+    "prep": "Write one news story a week and follow current affairs daily."
+  },
+  {
+    "id": "msw",
+    "name": "MSW (Master of Social Work)",
+    "level": 3,
+    "years": 2,
+    "entrance": "University entrance / merit",
+    "cost": "low",
+    "competitive": 0,
+    "prep": "Volunteer with an NGO and read about community development schemes."
+  },
+  {
+    "id": "cert_hotel",
+    "name": "Hotel / culinary management diploma (e.g. IHM PG diploma)",
+    "level": 3,
+    "years": 1.5,
+    "entrance": "Merit / interview",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Cook regularly and volunteer at events or a restaurant."
+  },
+  {
+    "id": "cert_fitness",
+    "name": "Fitness trainer certification",
+    "level": 3,
+    "years": 0.5,
+    "entrance": "ACE / ISSA / K11",
+    "cost": "medium",
+    "competitive": 0,
+    "prep": "Train consistently and study basic anatomy."
+  }
+]

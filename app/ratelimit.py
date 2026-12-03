@@ -9,8 +9,10 @@ MAX_TRACKED_CLIENTS = 10_000
 
 
 class RateLimiter:
+    """Each client gets `capacity` requests, refilled at `refill_per_second`."""
+
     def __init__(self, capacity: int = 20, refill_per_second: float = 0.5,
-                 clock: Callable[[], float] = time.monotonic):
+                 clock: Callable[[], float] = time.monotonic) -> None:
         self.capacity = capacity
         self.refill = refill_per_second
         self._clock = clock
@@ -18,6 +20,7 @@ class RateLimiter:
         self._lock = threading.Lock()
 
     def allow(self, key: str) -> bool:
+        """Spend one token for `key`; False when its bucket is empty."""
         now = self._clock()
         with self._lock:
             if len(self._buckets) > MAX_TRACKED_CLIENTS:

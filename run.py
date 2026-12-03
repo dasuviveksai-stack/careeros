@@ -1,4 +1,4 @@
-"""Local entry point: python run.py"""
+"""Local entry point: `python run.py` serves the app on http://127.0.0.1:8000."""
 import os
 
 from app import create_app

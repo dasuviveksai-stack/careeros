@@ -11,7 +11,7 @@ It runs a short interview on **where you are, what you want and what you know**.
 A Google Gemini counsellor explains the plan and answers follow-up questions, grounded only in your results.
 
 ![CI](https://github.com/dasuviveksai-stack/careeros/actions/workflows/ci.yml/badge.svg)
-· Python 3.9–3.13 · Flask · vanilla JS · 106 Python and 13 JS tests · 97% coverage
+· Python 3.9–3.13 · Flask · vanilla JS · 135 Python and 13 JS tests · 97% coverage
 · 54-case benchmark across 54 domains, every case at 100/100 · CSP-strict, accessible UI
 
 > **Quick look:** run it and open `http://127.0.0.1:8000/?demo` to see a complete plan for a sample BiPC student.
@@ -129,9 +129,9 @@ Across the plan:
        │ POST /api/assess    │ POST /api/what-if      │ POST /api/chat
 ┌──────▼─────────────────────▼────────────────────────▼────────────────────────┐
 │ Flask: rate limit → body limit → allow-list validation (profile.py)          │
-│   engine: reachability → fit → constraints → plan (deterministic)            │
-│   gemini.py: grounded prompt → Gemini REST (timeout + retry + backoff)       │
-│              ↳ offline counsellor on missing key, quota or network errors     │
+│   engine.py: pathways → scoring → explain → planner   (deterministic)        │
+│   prompts.py → gemini.py: grounded prompt → Gemini REST (retry + backoff)    │
+│              ↳ counsellor.py offline answers on missing key/quota/network    │
 │   TTL/LRU cache for AI summaries · security headers on every response        │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -148,13 +148,19 @@ Across the plan:
 ### Project structure
 ```
 app/
+  data/          knowledge base as data, not code: careers.json (50 careers × 13 fields), courses.json (76)
   vocab.py       controlled vocabularies: stages, groups, branches, fields, activities→RIASEC, skills…
-  courses.py     76-course pathway catalogue (duration, entrance, cost, competitiveness, prep)
-  careers.py     50 careers × 13 fields with Indian entry routes, Holland codes, needs, values
-  engine.py      reachability, fit scoring, constraints, goal parsing, year-by-year plan, what-if
-  profile.py     allow-list validation and text sanitisation
-  gemini.py      Gemini REST client, grounded prompts, offline counsellor
-  routes.py      thin HTTP layer · cache.py LRU+TTL · ratelimit.py token bucket · config.py env
+  courses.py     loads + validates the course catalogue; wildcard and lateral-entry step resolution
+  careers.py     loads + validates careers against vocab and courses at start-up (bad data fails fast)
+  profile.py     allow-list validation and text sanitisation → frozen UserProfile
+  pathways.py    1 reachability: which routes are open from the student's stage, constraint penalties
+  scoring.py     2 fit: RIASEC, fields, skills, values, setting; goal parsing; ranking and Plan A pinning
+  explain.py     3 reasons / caveats / skill gaps, one small rule function per sentence
+  planner.py     4 year-by-year plan, options after this stage, best by field, goal check (TypedDicts)
+  engine.py      orchestrates 1-4: assess() and what_if(), the only API the HTTP layer uses
+  prompts.py     system prompt and grounded context for Gemini · gemini.py stdlib REST client
+  counsellor.py  offline counsellor (intent table) when Gemini is unavailable
+  routes.py      thin HTTP layer · services.py typed app services · cache.py · ratelimit.py · config.py
 static/
   index.html     semantic, accessible markup (no inline JS or CSS: CSP-safe)
   styles.css     black/white editorial design with red and yellow accents; dark, print, reduced motion
@@ -178,9 +184,10 @@ python run.py               # → http://127.0.0.1:8000  (try /?demo)
 
 ### Tests, lint and evaluation
 ```bash
-python -m pytest --cov=app                        # 106 Python tests, coverage gate 90% (currently 97%)
+python -m pytest --cov=app                        # 135 Python tests, coverage gate 90% (currently 97%)
 node tests/js/logic.test.js                       # 13 JS tests (or: jsc tests/js/logic.test.js on macOS)
-ruff check .
+ruff check .                                      # strict rule set incl. docstrings, complexity ≤ 8
+mypy                                              # --strict type checking of the whole app
 python -m evals.run_evals --min-score 98          # engine benchmark (no network)
 python -m evals.run_evals --live --live-limit 24  # + live Gemini checks and LLM judge
 ```
@@ -260,10 +267,10 @@ On the last full run (24 students), **all automated checks passed for every stud
 | Area | What we did |
 |---|---|
 | **Problem alignment** | Built around Indian education routes, from Class 10 and Intermediate groups through diploma and ITI lateral entry, to degrees and jobs. The interview asks what you want and what you know, then returns the paths open after each stage. There are 13 distinct fields, not just engineering and IT |
-| **Code quality** | Data (vocab, courses, careers) is separate from logic (engine) and transport (routes). Pure, typed functions and frozen dataclasses. Named constants. Ruff with a strict rule set |
+| **Code quality** | Knowledge base is JSON data validated at start-up, not code. The engine is four single-purpose modules (pathways → scoring → explain → planner) behind a two-function API. Pure functions, frozen dataclasses, TypedDict API shapes, named constants (no magic numbers), no function above cyclomatic complexity 8. `mypy --strict` clean, and ruff with 24 rule families (incl. docstrings, annotations, bugbear, security), all enforced in CI. Refactors are checked against a snapshot of 408 engine outputs to prove behaviour is unchanged |
 | **Security** | See below and [`SECURITY.md`](SECURITY.md) |
 | **Efficiency** | Two runtime dependencies. Scoring 50 careers takes a few milliseconds. AI summaries are cached (LRU + TTL); failures aren't cached. Timeouts, bounded retries and honouring Retry-After. No front-end build. Repo well under 1 MB |
-| **Testing** | 106 pytest tests: validation edge cases, reachability from every stage, each fit component, constraints, goal parsing, plan structure, what-if, knowledge-base integrity, per-case benchmark gate, fuzzing, Gemini client (mocked success, retry, timeout), offline intents, routes (400/413/429/404), cache, rate limiter, proxy, HSTS, static accessibility and CSP checks. Plus 13 JS tests for the interview logic. CI covers Python 3.11, 3.12 and 3.13 (also verified locally on 3.9) with a 90% coverage gate |
+| **Testing** | 135 pytest tests: validation edge cases (incl. malformed nested input), reachability from every stage, each fit component, constraints, goal parsing, plan structure, what-if, knowledge-base loading (every bad-data case fails fast with a named reason), per-case benchmark gate, fuzzing, Gemini client (mocked success, retry, timeout), offline intents, routes (400/413/429/404), cache, rate limiter, proxy, HSTS, static accessibility and CSP checks. Plus 13 JS tests for the interview logic. CI covers Python 3.11, 3.12 and 3.13 (also verified locally on 3.9) with a 90% coverage gate |
 | **Accessibility** | See below |
 
 **Security details:**

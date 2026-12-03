@@ -10,3 +10,4 @@ htmlcov/
 # Local hackathon notes (not part of the project)
 claude.md
 CLAUDE.md
+.mypy_cache/

@@ -6,8 +6,10 @@ import urllib.error
 import pytest
 
 from app import engine
-from app.gemini import GeminiClient, GeminiError, chat_contents, fallback_chat, fallback_summary, summary_contents
+from app.counsellor import fallback_chat, fallback_summary
+from app.gemini import GeminiClient, GeminiError
 from app.profile import parse_profile
+from app.prompts import chat_contents, summary_contents
 
 
 class FakeResponse(io.BytesIO):

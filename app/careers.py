@@ -1,414 +1,104 @@
 """Career knowledge base: 50 careers across 13 fields, each with real Indian entry routes.
 
-Every career declares:
+The data lives in ``data/careers.json`` and is validated against the vocabularies and the course catalogue
+when the module loads, so a bad edit fails fast instead of producing silent wrong advice.
+
+Each career declares:
   * domains      – fields it belongs to (primary first), matched against "which fields interest you?"
   * riasec       – Holland code (most dominant letter first), matched against the activities a student enjoys
   * needs        – subject / strength levels (1-5) that make study and work comfortable
   * environments – where the work happens
-  * values       – how well it delivers on security, creativity, helping, abroad and own-business (0-1)
-  * routes       – ordered course ids (see courses.py) from Class 10 onwards; wildcards: inter:any, degree:any;
-                   "<course>@lateral" means diploma-to-degree lateral entry.
+  * values       – how well it delivers on security, creativity, helping, abroad and own business (0-1)
+  * routes       – ordered course ids from Class 10 onwards (see courses.py), most common route first
 Salary bands are indicative entry-level ranges in India.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import json
+import re
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from .courses import is_known_step
+from .vocab import DOMAINS, ENVIRONMENTS, INTER_GROUPS, PRIORITIES, SKILLS
+
+DATA_FILE = Path(__file__).parent / "data" / "careers.json"
+RIASEC_CODE = re.compile(r"[RIASEC]{2,3}")
+RATING_RANGE = range(1, 6)
+SALARY_RANGE = range(1, 6)
 
 
 @dataclass(frozen=True)
 class Career:
+    """One career and everything the engine needs to match, explain and plan it."""
+
     id: str
     title: str
     domains: tuple[str, ...]
     riasec: str
-    needs: dict[str, int]
+    needs: Mapping[str, int]
     environments: tuple[str, ...]
     routes: tuple[tuple[str, ...], ...]
+    salary: int
     salary_band: str
     growth: str
     entry_role: str
     starter: str
+    values: Mapping[str, float]
+    preferred_groups: tuple[str, ...]
     keywords: tuple[str, ...]
-    salary: int = 3                                          # 1-5
-    values: dict[str, float] = field(default_factory=dict)   # security, creativity, helping, abroad, own_business
-    preferred_groups: tuple[str, ...] = ()                   # recommended Intermediate groups for inter:any routes
 
 
-def _c(id, title, domains, riasec, needs, envs, routes, salary_band, growth, entry_role, starter, keywords,  # noqa: PLR0917
-       salary=3, preferred=(), **values):
-    """Compact constructor for the data table below."""
-    return Career(id, title, tuple(domains), riasec, dict(needs), tuple(envs), tuple(tuple(r) for r in routes),
-                  salary_band, growth, entry_role, starter, tuple(keywords), salary, dict(values), tuple(preferred))
+def _problems(career: Career) -> list[str]:
+    """Every way a career definition disagrees with the vocabularies or the course catalogue."""
+    checks = {
+        "domains": career.domains and set(career.domains) <= set(DOMAINS),
+        "riasec": RIASEC_CODE.fullmatch(career.riasec),
+        "needs": career.needs and all(s in SKILLS and v in RATING_RANGE for s, v in career.needs.items()),
+        "environments": set(career.environments) <= set(ENVIRONMENTS),
+        "values": all(p in PRIORITIES and 0 <= v <= 1 for p, v in career.values.items()),
+        "preferred_groups": set(career.preferred_groups) <= set(INTER_GROUPS),
+        "salary": career.salary in SALARY_RANGE,
+        "routes": bool(career.routes),
+        "keywords": bool(career.keywords),
+    }
+    problems = [name for name, ok in checks.items() if not ok]
+    problems += [f"unknown course '{step}'" for route in career.routes for step in route if not is_known_step(step)]
+    return problems
 
 
-CAREERS: tuple[Career, ...] = (
-    # ------------------------------------------------------------------ Technology & IT
-    _c("software_developer", "Software Developer", ["tech"], "ICR",
-       {"computers": 4, "maths": 3, "problem_solving": 4}, ["office", "remote"],
-       [["inter_mpc", "btech_cse"], ["dip_cse", "btech_cse@lateral"], ["inter_mpc", "bca"], ["inter_mec", "bca"],
-        ["degree:any", "cert_coding"]],
-       "₹4–12 LPA", "high", "Junior software developer",
-       "Learn Python with CS50 or freeCodeCamp and build one small app.",
-       ["software", "developer", "coding", "programmer", "programming", "app", "apps", "website", "web developer",
-        "computer science", "computer engineer", "game developer", "it job", "it company"],
-       salary=4, preferred=["inter_mpc"], abroad=1, creativity=0.4, own_business=0.3),
-    _c("data_scientist", "Data Scientist / AI Engineer", ["tech", "science"], "ICA",
-       {"maths": 4, "computers": 4, "problem_solving": 4}, ["office", "remote"],
-       [["inter_mpc", "btech_cse"], ["inter_mpc", "bsc_science"], ["dip_cse", "btech_cse@lateral"],
-        ["degree:any", "cert_data"]],
-       "₹6–15 LPA", "high", "Data analyst / junior ML engineer",
-       "Learn Python and statistics; complete one Kaggle beginner competition.",
-       ["ai", "artificial intelligence", "machine learning", "ml", "data science", "data scientist", "analytics"],
-       salary=5, preferred=["inter_mpc"], abroad=1, creativity=0.4),
-    _c("cybersecurity", "Cybersecurity Analyst", ["tech"], "IRC",
-       {"computers": 4, "problem_solving": 4, "organisation": 3}, ["office", "remote"],
-       [["inter_mpc", "btech_cse"], ["dip_cse", "btech_cse@lateral"], ["inter_mpc", "bca"],
-        ["degree:any", "cert_cyber"]],
-       "₹5–12 LPA", "high", "Security operations (SOC) analyst",
-       "Start TryHackMe's free Pre-Security path and learn Linux basics.",
-       ["hacker", "hacking", "cyber", "cybersecurity", "ethical hacking", "security analyst"],
-       salary=4, preferred=["inter_mpc"], abroad=1, security=0.3),
-    # ------------------------------------------------------------------ Core engineering
-    _c("electronics_engineer", "Electronics / VLSI & Embedded Engineer", ["engineering", "tech"], "IRC",
-       {"maths": 4, "physics": 4, "problem_solving": 4}, ["lab", "office", "site"],
-       [["inter_mpc", "btech_ece"], ["dip_ece", "btech_ece@lateral"]],
-       "₹4–10 LPA", "high", "Embedded / VLSI design engineer",
-       "Build an Arduino or Raspberry Pi project and learn basic C programming.",
-       ["electronics", "vlsi", "embedded", "chip", "chips", "semiconductor", "circuit", "circuits", "robot",
-        "robotics"], salary=4, preferred=["inter_mpc"], abroad=0.7),
-    _c("electrical_engineer", "Electrical / Power Engineer", ["engineering"], "RIC",
-       {"maths": 3, "physics": 4, "hands_on": 3}, ["site", "office"],
-       [["inter_mpc", "btech_eee"], ["dip_eee", "btech_eee@lateral"]],
-       "₹3.5–8 LPA (PSUs via GATE pay more)", "medium", "Graduate engineer trainee (power / utilities)",
-       "Learn basic circuit analysis and visit a substation or solar installation.",
-       ["electrical", "power plant", "power grid", "grid", "solar", "transmission", "substation"],
-       salary=3, preferred=["inter_mpc"], security=0.6),
-    _c("mechanical_engineer", "Mechanical / Automobile Engineer", ["engineering"], "RIC",
-       {"maths": 3, "physics": 4, "hands_on": 4}, ["site", "office"],
-       [["inter_mpc", "btech_mech"], ["dip_mech", "btech_mech@lateral"], ["dip_auto", "btech_mech@lateral"]],
-       "₹3.5–8 LPA", "medium", "Graduate engineer trainee (manufacturing / automotive)",
-       "Learn a free CAD tool (Fusion 360 for students) and take apart an old machine.",
-       ["mechanical", "machine", "machines", "automobile", "automobiles", "car", "cars", "engine", "engines",
-        "manufacturing", "ev", "vehicle", "vehicles"], salary=3, preferred=["inter_mpc"], security=0.3),
-    _c("civil_engineer", "Civil / Construction Engineer", ["engineering"], "RIC",
-       {"maths": 3, "physics": 3, "hands_on": 3, "leadership": 3}, ["site", "outdoors"],
-       [["inter_mpc", "btech_civil"], ["dip_civil", "btech_civil@lateral"]],
-       "₹3–7 LPA (government AE posts via exams)", "medium", "Site engineer / assistant engineer",
-       "Learn AutoCAD basics and visit a construction site with an engineer.",
-       ["civil engineer", "civil engineering", "construction", "bridge", "bridges", "roads", "dams", "structural"],
-       salary=3, preferred=["inter_mpc"], security=0.6),
-    _c("architect", "Architect", ["design", "engineering"], "AIR",
-       {"maths": 3, "drawing": 4, "creativity": 4}, ["studio", "site"],
-       [["inter_mpc", "barch"]],
-       "₹3.5–8 LPA", "medium", "Junior architect",
-       "Sketch buildings daily and solve NATA drawing and aptitude papers.",
-       ["architect", "architecture", "nata", "building design"],
-       salary=3, preferred=["inter_mpc"], creativity=1, own_business=0.5),
-    _c("technician", "Technician / Junior Engineer (Diploma)", ["engineering"], "RCI",
-       {"hands_on": 4, "physics": 3, "organisation": 3}, ["site"],
-       [["dip_mech"], ["dip_eee"], ["dip_civil"], ["dip_auto"], ["dip_ece"], ["iti_electrician"], ["iti_mechanic"]],
-       "₹2–4.5 LPA (railway / PSU technician posts)", "medium", "Technician / junior engineer",
-       "Get hands-on: assist in a workshop and learn safety practices.",
-       ["technician", "junior engineer", "electrician", "mechanic", "fitter", "repair", "repairing", "wiring"],
-       salary=2, security=0.6),
-    # ------------------------------------------------------------------ Medicine & healthcare
-    _c("doctor", "Doctor (MBBS)", ["health"], "ISR",
-       {"biology": 5, "chemistry": 4, "empathy": 4}, ["hospital"],
-       [["inter_bipc", "mbbs"]],
-       "₹8–15 LPA after MBBS (more after MD/MS)", "high", "Junior resident doctor",
-       "Master NCERT Biology line by line and take a timed NEET mock every week.",
-       ["doctor", "mbbs", "neet", "surgeon", "physician", "surgery", "cardiologist", "paediatrician"],
-       salary=5, preferred=["inter_bipc"], security=0.7, helping=1, abroad=1),
-    _c("dentist", "Dentist (BDS)", ["health"], "IRS",
-       {"biology": 4, "chemistry": 4, "hands_on": 4}, ["hospital"],
-       [["inter_bipc", "bds"]],
-       "₹4–8 LPA (own clinic later)", "medium", "Dental surgeon",
-       "Take NEET mocks weekly and practise fine hand skills (sketching, models).",
-       ["dentist", "dental", "bds", "teeth", "orthodontist"],
-       salary=4, preferred=["inter_bipc"], helping=0.8, own_business=0.8),
-    _c("pharmacist", "Pharmacist / Pharma Professional", ["health", "science"], "ICS",
-       {"chemistry": 4, "biology": 3, "organisation": 3}, ["lab", "hospital"],
-       [["inter_bipc", "bpharm"], ["inter_mpc", "bpharm"]],
-       "₹3–6 LPA", "medium", "Pharmacist / drug-safety associate",
-       "Strengthen organic chemistry and learn how common medicines work.",
-       ["pharmacy", "pharmacist", "pharma", "medicines", "drug", "drugs", "pharmaceutical"],
-       salary=3, preferred=["inter_bipc"], helping=0.6, own_business=0.6, abroad=0.6),
-    _c("nurse", "Nurse", ["health"], "SRI",
-       {"biology": 3, "empathy": 5, "fitness": 3}, ["hospital"],
-       [["inter_bipc", "bsc_nursing"]],
-       "₹3–5 LPA (much higher abroad)", "high", "Staff nurse",
-       "Volunteer at a health camp and learn first aid (Red Cross courses).",
-       ["nurse", "nursing", "gnm", "patient care"],
-       salary=2, preferred=["inter_bipc"], security=0.7, helping=1, abroad=1),
-    _c("physiotherapist", "Physiotherapist", ["health", "hospitality"], "SRI",
-       {"biology": 4, "empathy": 4, "fitness": 3}, ["hospital", "outdoors"],
-       [["inter_bipc", "bpt"]],
-       "₹3–6 LPA", "high", "Physiotherapist",
-       "Learn human anatomy (muscles and joints) and shadow a physiotherapist.",
-       ["physio", "physiotherapy", "physiotherapist", "rehabilitation", "sports injury", "injuries"],
-       salary=3, preferred=["inter_bipc"], helping=1, own_business=0.7, abroad=0.6),
-    _c("lab_technologist", "Medical Lab / Radiology Technologist", ["health"], "RIC",
-       {"biology": 3, "chemistry": 3, "organisation": 4}, ["lab", "hospital"],
-       [["inter_bipc", "bsc_allied"]],
-       "₹2.5–5 LPA", "medium", "Lab / radiology technologist",
-       "Revise biology practicals and visit a diagnostic lab.",
-       ["lab technician", "laboratory", "radiology", "mlt", "x-ray", "xray", "diagnostic", "pathology"],
-       salary=2, preferred=["inter_bipc"], security=0.6, helping=0.6, abroad=0.5),
-    _c("psychologist", "Psychologist / Counsellor", ["health", "education"], "SIA",
-       {"english": 3, "empathy": 5, "communication": 4}, ["office", "hospital", "remote"],
-       [["inter:any", "ba_psych", "ma_psych"], ["degree:any", "ma_psych"]],
-       "₹3–7 LPA", "high", "Counsellor / assistant psychologist",
-       "Read an introductory psychology book and volunteer with a student helpline.",
-       ["psychologist", "psychology", "counsellor", "counselor", "counselling", "mental health", "therapist"],
-       salary=3, preferred=["inter_bipc", "inter_hec"], helping=1, own_business=0.6),
-    _c("nutritionist", "Nutritionist / Dietitian", ["health"], "SIE",
-       {"biology": 3, "chemistry": 3, "communication": 3}, ["hospital", "office", "remote"],
-       [["inter_bipc", "bsc_nutrition"]],
-       "₹2.5–5 LPA", "high", "Dietitian / nutrition consultant",
-       "Learn food groups and track your own diet for a month.",
-       ["nutrition", "nutritionist", "dietitian", "diet", "diets", "healthy eating"],
-       salary=2, preferred=["inter_bipc"], helping=0.9, own_business=0.7),
-    _c("hospital_admin", "Hospital / Healthcare Administrator", ["health", "business"], "ESC",
-       {"communication": 4, "organisation": 4, "leadership": 3}, ["hospital", "office"],
-       [["inter:any", "bba", "mba"], ["degree:any", "mba"]],
-       "₹4–9 LPA after an MBA in hospital management", "high", "Hospital operations executive",
-       "Volunteer at a hospital help desk and read how hospitals manage patients, beds and billing.",
-       ["hospital administration", "hospital management", "healthcare management", "hospital administrator"],
-       salary=3, preferred=["inter_bipc", "inter_mec"], helping=0.7, security=0.5),
-    # ------------------------------------------------------------------ Science & research
-    _c("research_scientist", "Research Scientist (Physics / Chemistry / Maths)", ["science"], "IAR",
-       {"maths": 4, "physics": 4, "problem_solving": 5}, ["lab"],
-       [["inter_mpc", "bsc_science", "msc", "phd"]],
-       "₹5–10 LPA (research fellowships, ISRO/DRDO/BARC)", "medium", "Junior research fellow",
-       "Read popular science, try a science-olympiad paper and start a small experiment notebook.",
-       ["research", "scientist", "isro", "drdo", "barc", "physicist", "chemist", "space", "astronomy",
-        "astrophysics"], salary=3, preferred=["inter_mpc"], security=0.6, abroad=1, creativity=0.6),
-    _c("biotechnologist", "Biotechnologist / Life-science Researcher", ["science", "health"], "IRC",
-       {"biology": 4, "chemistry": 4, "problem_solving": 3}, ["lab"],
-       [["inter_bipc", "bsc_life", "msc"]],
-       "₹3–7 LPA", "high", "Research associate (biotech / pharma)",
-       "Read about genetics and vaccines and practise biology lab techniques.",
-       ["biotech", "biotechnology", "genetics", "microbiology", "vaccine", "vaccines", "dna", "biologist"],
-       salary=3, preferred=["inter_bipc"], abroad=0.8),
-    # ------------------------------------------------------------------ Agriculture, environment & animals
-    _c("agri_officer", "Agricultural Scientist / Officer", ["agri"], "RIE",
-       {"biology": 3, "chemistry": 3, "hands_on": 3}, ["outdoors", "lab"],
-       [["inter_bipc", "bsc_agri"], ["inter_mpc", "bsc_agri"]],
-       "₹3.5–7 LPA (agriculture officer / bank agri officer)", "medium", "Agriculture extension officer",
-       "Visit a Krishi Vigyan Kendra and grow a small kitchen garden.",
-       ["agriculture", "farming", "farm", "farms", "farmer", "farmers", "crops", "agri", "organic farming"],
-       salary=3, preferred=["inter_bipc"], security=0.9, helping=0.7),
-    _c("vet", "Veterinary Doctor", ["agri", "health"], "IRS",
-       {"biology": 4, "chemistry": 3, "empathy": 4}, ["hospital", "outdoors"],
-       [["inter_bipc", "bvsc"]],
-       "₹4–8 LPA", "medium", "Veterinary officer",
-       "Volunteer at an animal shelter and take NEET mocks.",
-       ["vet", "veterinary", "veterinarian", "animal", "animals", "pets", "wildlife doctor", "animal doctor"],
-       salary=3, preferred=["inter_bipc"], security=0.7, helping=1, own_business=0.6),
-    _c("environmental_scientist", "Environmental Scientist", ["agri", "science"], "IRS",
-       {"biology": 3, "chemistry": 3, "problem_solving": 3}, ["outdoors", "lab", "office"],
-       [["inter_bipc", "bsc_life", "msc"], ["inter_mpc", "bsc_science", "msc"]],
-       "₹3.5–8 LPA", "high", "Environmental consultant / ESG analyst",
-       "Measure your school's waste or water use and write a short report.",
-       ["climate", "environment", "environmental", "pollution", "sustainability", "sustainable", "carbon",
-        "ecology", "conservation"], salary=3, preferred=["inter_bipc", "inter_mpc"], helping=0.8, abroad=0.6),
-    # ------------------------------------------------------------------ Commerce, finance & banking
-    _c("chartered_accountant", "Chartered Accountant (CA)", ["commerce"], "CEI",
-       {"accounts": 5, "maths": 3, "organisation": 4}, ["office"],
-       [["inter_mec", "ca"], ["inter_cec", "ca"], ["inter:any", "ca"], ["degree:any", "ca"]],
-       "₹7–15 LPA", "high", "Chartered accountant (audit / tax)",
-       "Register for CA Foundation and practise accounting problems daily.",
-       ["ca", "chartered accountant", "chartered", "accountant", "accounting", "audit", "auditor", "tax",
-        "taxation"], salary=5, preferred=["inter_mec", "inter_cec"], security=0.6, own_business=0.7),
-    _c("bank_officer", "Bank Officer (PO / Clerk)", ["commerce"], "CES",
-       {"maths": 3, "english": 3, "organisation": 4}, ["office"],
-       [["inter:any", "degree:any", "bank_exam"]],
-       "₹4–8 LPA (PO); ₹2.5–4 LPA (clerk)", "medium", "Probationary officer / bank clerk",
-       "Practise quant and reasoning puzzles daily with free IBPS mock tests.",
-       ["bank", "banking", "banker", "ibps", "sbi", "bank po", "probationary officer"],
-       salary=3, preferred=["inter_mec", "inter_cec"], security=1),
-    _c("financial_analyst", "Financial Analyst / Investment Banker", ["commerce", "business"], "CEI",
-       {"maths": 4, "accounts": 4, "problem_solving": 4}, ["office"],
-       [["inter:any", "bcom", "mba"], ["degree:any", "mba"]],
-       "₹6–15 LPA", "high", "Financial / equity research analyst",
-       "Follow the stock market with Zerodha Varsity and read one annual report.",
-       ["investment", "investment banker", "stock", "stocks", "stock market", "equity", "finance", "financial",
-        "trading", "trader", "markets"], salary=5, preferred=["inter_mec", "inter_cec"], abroad=0.7),
-    _c("economist", "Economist / Policy Analyst", ["commerce", "law_gov"], "ICE",
-       {"accounts": 4, "maths": 4, "english": 3}, ["office"],
-       [["inter:any", "ba_eco", "ma_eco"]],
-       "₹5–10 LPA (RBI / IES via exams)", "medium", "Research / policy analyst",
-       "Read economics explainers and track inflation and GDP news.",
-       ["economist", "economics", "economy", "policy analyst", "rbi", "public policy"],
-       salary=4, preferred=["inter_mec", "inter_cec", "inter_hec"], security=0.5, helping=0.5, abroad=0.5),
-    # ------------------------------------------------------------------ Business & management
-    _c("business_manager", "Business / Marketing Manager (MBA)", ["business"], "ESC",
-       {"communication": 4, "leadership": 4, "accounts": 3}, ["office"],
-       [["inter:any", "bba", "mba"], ["degree:any", "mba"]],
-       "₹6–15 LPA after a good MBA", "high", "Management trainee / product or marketing manager",
-       "Lead a club or event at school and read business news daily.",
-       ["mba", "manager", "management", "business manager", "marketing manager", "product manager", "corporate"],
-       salary=4, preferred=["inter_mec", "inter_cec"], abroad=0.6),
-    _c("entrepreneur", "Entrepreneur / Startup Founder", ["business"], "EAI",
-       {"leadership": 4, "creativity": 4, "communication": 4}, ["office", "remote"],
-       [["inter:any", "bba"], ["degree:any"]],
-       "Variable – depends on the business", "high", "Founder of a small venture",
-       "Start a tiny business (tuition, reselling, a service) and track every rupee.",
-       ["startup", "start-up", "entrepreneur", "founder", "own business", "my own business", "business owner",
-        "own company"], salary=3, preferred=["inter_mec", "inter_cec"], own_business=1, creativity=0.8),
-    _c("digital_marketer", "Digital Marketer", ["business", "media"], "EAC",
-       {"communication": 4, "creativity": 3, "computers": 3}, ["remote", "office"],
-       [["inter:any", "bba"], ["degree:any", "cert_digital_marketing"]],
-       "₹3–6 LPA", "high", "Digital marketing executive",
-       "Grow a small Instagram or YouTube page and complete Google Digital Garage.",
-       ["marketing", "digital marketing", "social media", "instagram", "seo", "ads", "advertising", "brand",
-        "brands", "influencer"], salary=3, preferred=["inter_mec", "inter_cec"], creativity=0.7, own_business=0.6),
-    _c("hr_manager", "HR Manager", ["business", "education"], "SEC",
-       {"communication": 4, "empathy": 4, "organisation": 3}, ["office"],
-       [["inter:any", "bba", "mba"], ["degree:any", "mba"]],
-       "₹4–9 LPA", "medium", "HR executive / talent acquisition",
-       "Organise a school or community event and practise interviewing people.",
-       ["hr", "human resources", "recruiter", "recruitment", "hiring", "talent", "employees"],
-       salary=3, preferred=["inter_cec", "inter_hec"], helping=0.6),
-    # ------------------------------------------------------------------ Law, government & public service
-    _c("lawyer", "Lawyer", ["law_gov"], "EIS",
-       {"english": 4, "communication": 5, "problem_solving": 4}, ["office"],
-       [["inter:any", "ballb"], ["degree:any", "llb"]],
-       "₹4–15 LPA (top firms pay more)", "high", "Junior advocate / legal associate",
-       "Practise CLAT reading comprehension daily and watch court-case explainers.",
-       ["lawyer", "law", "legal", "advocate", "court", "courts", "judge", "clat", "justice", "llb"],
-       salary=4, preferred=["inter_hec", "inter_cec"], helping=0.6, own_business=0.7),
-    _c("civil_servant", "Civil Services Officer (IAS / IPS)", ["law_gov"], "ESI",
-       {"social": 4, "english": 4, "leadership": 4}, ["office", "outdoors"],
-       [["inter:any", "degree:any", "upsc"]],
-       "Pay Level 10 (₹56,100 basic) at IAS/IPS entry", "medium", "IAS / IPS / IFS officer trainee",
-       "Read NCERT history and polity books and one newspaper editorial daily.",
-       ["upsc", "ias", "ips", "ifs", "collector", "civil services", "civil servant", "bureaucrat",
-        "district collector", "police officer", "police"], salary=3, preferred=["inter_hec"], security=1, helping=1),
-    _c("govt_officer", "Government Officer (SSC / State PSC)", ["law_gov"], "CES",
-       {"maths": 3, "english": 3, "social": 3, "organisation": 4}, ["office"],
-       [["inter:any", "degree:any", "ssc_exam"]],
-       "₹4–7 LPA", "medium", "Central / state government officer",
-       "Solve one previous SSC CGL paper each week and follow current affairs.",
-       ["ssc", "cgl", "psc", "government job", "sarkari", "government officer", "group 1", "group 2"],
-       salary=3, preferred=["inter_hec", "inter_cec"], security=1, helping=0.5),
-    # ------------------------------------------------------------------ Defence, aviation & marine
-    _c("defence_officer", "Defence Officer (Army / Navy / Air Force)", ["defence"], "RES",
-       {"fitness": 5, "leadership": 4, "maths": 3}, ["outdoors"],
-       [["inter_mpc", "nda"], ["inter:any", "nda"], ["degree:any", "cds_afcat"]],
-       "₹56,100 basic + allowances (Lieutenant)", "medium", "Commissioned officer (Lieutenant / Flying Officer)",
-       "Run, swim and do push-ups daily, and solve NDA maths and GAT papers.",
-       ["army", "navy", "air force", "airforce", "defence", "defense", "nda", "military", "soldier", "cds",
-        "afcat", "ssb"], salary=3, preferred=["inter_mpc"], security=1, helping=1),
-    _c("pilot", "Commercial Pilot", ["defence", "hospitality"], "RIE",
-       {"physics": 4, "maths": 4, "fitness": 4}, ["travel"],
-       [["inter_mpc", "cpl"]],
-       "₹10–25 LPA after type rating", "high", "First officer (co-pilot)",
-       "Get a DGCA Class 2 medical and try a flight-simulator ground school.",
-       ["pilot", "pilots", "aviation", "airline", "flying", "fly planes", "cpl"],
-       salary=5, preferred=["inter_mpc"], abroad=1),
-    _c("merchant_navy", "Merchant Navy Officer", ["defence", "engineering"], "REI",
-       {"physics": 3, "maths": 3, "fitness": 4}, ["travel"],
-       [["inter_mpc", "merchant_navy"]],
-       "₹6–15 LPA (tax benefits at sea)", "medium", "Deck cadet / junior marine engineer",
-       "Learn swimming and revise physics; read about life on ships.",
-       ["merchant navy", "ship", "ships", "sailor", "marine", "sea", "ocean", "shipping", "seafarer"],
-       salary=5, preferred=["inter_mpc"], abroad=1),
-    # ------------------------------------------------------------------ Design, arts & animation
-    _c("ux_designer", "UI/UX & Graphic Designer", ["design", "tech"], "AIE",
-       {"drawing": 4, "creativity": 5, "computers": 3}, ["studio", "remote"],
-       [["inter:any", "bdes"], ["degree:any", "cert_design"]],
-       "₹4–10 LPA", "high", "UI/UX or graphic designer",
-       "Learn Figma (free) and redesign three screens of an app you use.",
-       ["ux", "ui", "graphic", "graphics", "graphic designer", "logo", "logos", "figma", "user interface",
-        "app design", "web design"], salary=4, creativity=1, abroad=0.6, own_business=0.5),
-    _c("fashion_designer", "Fashion Designer", ["design"], "AER",
-       {"drawing": 4, "creativity": 5, "hands_on": 3}, ["studio"],
-       [["inter:any", "bfd"], ["degree:any", "pg_design"]],
-       "₹3–8 LPA", "medium", "Assistant fashion designer",
-       "Sketch outfits daily and learn basic stitching.",
-       ["fashion", "clothes", "clothing", "dress", "dresses", "textile", "textiles", "nift", "stylist", "boutique"],
-       salary=3, creativity=1, own_business=0.8),
-    _c("interior_designer", "Interior Designer", ["design"], "AER",
-       {"drawing": 4, "creativity": 4, "hands_on": 3}, ["studio", "site"],
-       [["inter:any", "b_interior"], ["degree:any", "pg_design"]],
-       "₹3–7 LPA", "medium", "Junior interior designer",
-       "Sketch room layouts and learn SketchUp (free).",
-       ["interior", "interiors", "home decor", "decor", "decorating", "furniture"],
-       salary=3, creativity=1, own_business=0.8),
-    _c("animator", "Animator / VFX Artist", ["design", "media"], "ARI",
-       {"drawing": 4, "creativity": 5, "computers": 4}, ["studio", "remote"],
-       [["inter:any", "bsc_animation"], ["degree:any", "cert_animation"]],
-       "₹3–7 LPA", "high", "Junior animator / VFX artist",
-       "Learn Blender (free) and make a 10-second animation.",
-       ["animation", "animator", "animations", "vfx", "cartoon", "cartoons", "3d", "anime", "game art"],
-       salary=3, creativity=1, abroad=0.6),
-    _c("fine_artist", "Fine Artist / Illustrator", ["design"], "AIS",
-       {"drawing": 5, "creativity": 5}, ["studio", "remote"],
-       [["inter:any", "bfa"], ["degree:any", "cert_art"]],
-       "₹2–6 LPA (commissions vary widely)", "medium", "Illustrator / art teacher",
-       "Draw daily, post your work online and enter local art competitions.",
-       ["painting", "painter", "artist", "illustrator", "illustration", "sketching", "sculpture", "fine arts"],
-       salary=2, creativity=1, own_business=0.8),
-    # ------------------------------------------------------------------ Media, writing & communication
-    _c("journalist", "Journalist / News Reporter", ["media"], "AES",
-       {"english": 5, "communication": 4, "social": 3}, ["outdoors", "office"],
-       [["inter:any", "ba_journalism"], ["degree:any", "pg_journalism"]],
-       "₹3–6 LPA", "medium", "Reporter / sub-editor",
-       "Write one news-style article each week and start a small blog.",
-       ["journalist", "journalism", "news", "reporter", "anchor", "news anchor", "media", "press"],
-       salary=2, preferred=["inter_hec"], creativity=0.8, helping=0.6),
-    _c("content_creator", "Content Writer / Creator", ["media"], "AEC",
-       {"english": 4, "creativity": 4, "computers": 3}, ["remote"],
-       [["inter:any", "ba_humanities"], ["degree:any"]],
-       "₹2.5–6 LPA (creators vary widely)", "high", "Content writer / creator",
-       "Publish one post, blog or video every week for three months.",
-       ["writer", "writing", "content", "blog", "blogger", "youtuber", "youtube", "author", "novel", "stories",
-        "poet", "creator", "copywriter"], salary=2, preferred=["inter_hec"], creativity=1, own_business=0.7),
-    # ------------------------------------------------------------------ Education & social work
-    _c("teacher", "School Teacher", ["education"], "SAC",
-       {"english": 3, "communication": 4, "empathy": 4}, ["classroom"],
-       [["inter:any", "degree:any", "bed"]],
-       "₹3–6 LPA (higher in government schools)", "medium", "TGT / PGT teacher",
-       "Tutor younger students for a month and note what works.",
-       ["teacher", "teach", "teaching", "school teacher", "tutor", "tutoring", "classroom"],
-       salary=2, security=0.9, helping=1),
-    _c("professor", "Professor / Lecturer", ["education", "science"], "SIA",
-       {"communication": 4, "problem_solving": 4, "english": 4}, ["classroom", "lab"],
-       [["inter:any", "degree:any", "pg_net"]],
-       "₹5–10 LPA (Assistant Professor, UGC scale)", "medium", "Assistant professor / lecturer",
-       "Explain topics to classmates and write short study notes for them.",
-       ["professor", "lecturer", "college teacher", "academic", "ugc net", "phd"],
-       salary=3, security=0.8, helping=0.8),
-    _c("social_worker", "Social Worker / NGO Professional", ["education"], "SEA",
-       {"empathy": 5, "communication": 4}, ["classroom", "outdoors"],
-       [["inter:any", "bsw"], ["degree:any", "msw"]],
-       "₹2.5–5 LPA", "medium", "Programme officer at an NGO",
-       "Volunteer with a local NGO for a month and keep a reflection journal.",
-       ["ngo", "social work", "social worker", "community", "villages", "poor", "charity", "society",
-        "rural development"], salary=2, preferred=["inter_hec"], helping=1),
-    # ------------------------------------------------------------------ Hospitality, travel & sports
-    _c("hotel_manager", "Hotel Manager / Chef", ["hospitality"], "ESR",
-       {"communication": 4, "hands_on": 3, "leadership": 3}, ["travel"],
-       [["inter:any", "bhm"], ["degree:any", "cert_hotel"]],
-       "₹2.5–6 LPA (abroad and luxury chains pay more)", "medium", "Hotel operations trainee / commis chef",
-       "Cook a new dish every week and volunteer at events.",
-       ["hotel", "hotels", "chef", "cooking", "cook", "restaurant", "hospitality", "bakery", "cuisine",
-        "catering", "hotel management"], salary=2, abroad=1, own_business=0.7, creativity=0.5),
-    _c("cabin_crew", "Airline Cabin Crew / Airport Services", ["hospitality"], "SEA",
-       {"communication": 4, "english": 4, "fitness": 3}, ["travel"],
-       [["inter:any", "cert_aviation"], ["degree:any", "cert_aviation"]],
-       "₹3–6 LPA", "medium", "Cabin crew / ground staff",
-       "Practise spoken English and customer-service roleplays.",
-       ["cabin crew", "air hostess", "flight attendant", "airport", "ground staff"],
-       salary=3, abroad=1),
-    _c("sports_coach", "Sports Coach / Fitness Trainer", ["hospitality", "education"], "RSE",
-       {"fitness": 5, "communication": 3, "leadership": 3}, ["outdoors"],
-       [["inter:any", "bpes"], ["degree:any", "cert_fitness"]],
-       "₹2.5–6 LPA", "medium", "Sports coach / fitness trainer",
-       "Train daily in your sport and help coach juniors.",
-       ["sports", "sport", "coach", "coaching", "fitness", "gym", "athlete", "cricket", "football", "kabaddi",
-        "trainer", "yoga"], salary=2, helping=0.7, own_business=0.6),
-)
+def _build(raw: dict[str, Any]) -> Career:
+    career = Career(
+        id=raw["id"],
+        title=raw["title"],
+        domains=tuple(raw["domains"]),
+        riasec=raw["riasec"],
+        needs=dict(raw["needs"]),
+        environments=tuple(raw["environments"]),
+        routes=tuple(tuple(route) for route in raw["routes"]),
+        salary=raw["salary"],
+        salary_band=raw["salary_band"],
+        growth=raw["growth"],
+        entry_role=raw["entry_role"],
+        starter=raw["starter"],
+        values=dict(raw.get("values", {})),
+        preferred_groups=tuple(raw.get("preferred_groups", ())),
+        keywords=tuple(raw["keywords"]),
+    )
+    problems = _problems(career)
+    if problems:
+        raise ValueError(f"Invalid career '{career.id}': {', '.join(problems)}")
+    return career
 
-CAREERS_BY_ID: dict[str, Career] = {c.id: c for c in CAREERS}
+
+def _load() -> tuple[Career, ...]:
+    careers = tuple(_build(raw) for raw in json.loads(DATA_FILE.read_text(encoding="utf-8")))
+    if len({c.id for c in careers}) != len(careers):
+        raise ValueError("Duplicate career ids in careers.json")
+    return careers
+
+
+CAREERS: tuple[Career, ...] = _load()
+CAREERS_BY_ID: dict[str, Career] = {career.id: career for career in CAREERS}

@@ -2,22 +2,24 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import Any
 
-from flask import Blueprint, current_app, jsonify, request, send_from_directory
+from flask import Blueprint, jsonify, request, send_from_directory
+from flask.typing import ResponseReturnValue
 
 from . import engine, vocab
 from .cache import make_key
-from .gemini import MAX_MESSAGE_CHARS, GeminiError, chat_contents, fallback_chat, fallback_summary, summary_contents
+from .counsellor import fallback_chat, fallback_summary
+from .gemini import GeminiError
 from .profile import ValidationError, clean_text, parse_profile
+from .prompts import MAX_MESSAGE_CHARS, chat_contents, summary_contents
+from .services import services
 
 bp = Blueprint("careeros", __name__)
 log = logging.getLogger(__name__)
 MAX_HISTORY_ITEMS = 20
-
-
-def _services() -> dict[str, Any]:
-    return current_app.extensions["careeros"]
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
 def _json_body() -> dict[str, Any]:
@@ -29,7 +31,7 @@ def _json_body() -> dict[str, Any]:
 
 def _ai_text(contents: list[dict[str, Any]], fallback: str) -> tuple[str, bool]:
     """Ask Gemini, falling back to deterministic text on any failure."""
-    client = _services()["gemini"]
+    client = services().gemini
     if not client.enabled:
         return fallback, False
     try:
@@ -40,18 +42,20 @@ def _ai_text(contents: list[dict[str, Any]], fallback: str) -> tuple[str, bool]:
 
 
 @bp.get("/")
-def index():
-    return send_from_directory(current_app.static_folder, "index.html")
+def index() -> ResponseReturnValue:
+    """The single-page UI."""
+    return send_from_directory(STATIC_DIR, "index.html")
 
 
 @bp.get("/api/health")
-def health():
-    services = _services()
-    return jsonify(status="ok", ai_enabled=services["gemini"].enabled, version=services["version"])
+def health() -> ResponseReturnValue:
+    """Liveness probe and whether AI is enabled."""
+    app_services = services()
+    return jsonify(status="ok", ai_enabled=app_services.gemini.enabled, version=app_services.version)
 
 
 @bp.get("/api/meta")
-def meta():
+def meta() -> ResponseReturnValue:
     """Every questionnaire option, so the UI and the validator share one vocabulary."""
     return jsonify(
         levels=vocab.LEVELS, statuses=vocab.STATUSES, levels_with_status=list(vocab.LEVELS_WITH_STATUS),
@@ -64,9 +68,10 @@ def meta():
 
 
 @bp.post("/api/assess")
-def assess():
+def assess() -> ResponseReturnValue:
+    """Validate answers, run the engine and add a summary (Gemini, or offline)."""
     profile = parse_profile(_json_body())
-    cache = _services()["cache"]
+    cache = services().cache
     key = make_key("assess", profile.to_dict())
     cached = cache.get(key)
     if cached is not None:
@@ -75,13 +80,14 @@ def assess():
     result = engine.assess(profile)
     summary, ai = _ai_text(summary_contents(profile.to_dict(), result), fallback_summary(result))
     response = {**result, "summary": summary, "ai_powered": ai}
-    if ai or not _services()["gemini"].enabled:  # don't cache temporary AI failures
+    if ai or not services().gemini.enabled:  # don't cache temporary AI failures
         cache.set(key, response)
     return jsonify(response)
 
 
 @bp.post("/api/chat")
-def chat():
+def chat() -> ResponseReturnValue:
+    """Answer a follow-up question, grounded in a fresh server-side assessment."""
     data = _json_body()
     profile = parse_profile(data.get("profile"))
     message = clean_text(data.get("message", ""), MAX_MESSAGE_CHARS)
@@ -100,7 +106,7 @@ def chat():
 
 
 @bp.post("/api/what-if")
-def what_if():
+def what_if() -> ResponseReturnValue:
     """Re-rank careers with changed constraints (study years, budget, marks) and compare."""
     data = _json_body()
     raw_profile, changes = data.get("profile"), data.get("changes")

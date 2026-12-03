@@ -41,7 +41,10 @@ def test_to_dict_round_trips(tech_profile):
     ({"level": "class10", "skills": {"maths": [1]}}, "1 to 5"),
     ({"level": "class10", "skills": []}, "'skills' must be an object"),
     ({"level": "class10", "domains": ["aliens"]}, "Unknown domain"),
+    ({"level": "class10", "activities": ["flying"]}, "Unknown activity 'flying'"),
     ({"level": "class10", "domains": "tech"}, "must be a list"),
+    ({"level": "class10", "domains": [["tech"]]}, "Unknown domain"),        # nested list must not crash
+    ({"level": ["class10"]}, "'level' must be one of"),
     ({"level": "class10", "activities": ["fixing", "outdoors", "puzzles", "drawing", "writing", "helping"]},
      "at most 5"),
     ({"level": "class10", "budget": "infinite"}, "'budget'"),

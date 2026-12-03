@@ -1,7 +1,7 @@
-"""Engine: reachability from every stage, fit components, constraints, goals and the year-by-year plan."""
+"""Engine pipeline: reachability (pathways), fit and goals (scoring), explanations, and the assembled plan."""
 import pytest
 
-from app import engine
+from app import engine, explain, pathways, scoring
 from app.careers import CAREERS_BY_ID
 from app.profile import parse_profile
 
@@ -16,109 +16,110 @@ def ids(result):
 
 # --- reachability: routes open from where the student is --------------------------------------------
 def test_class10_route_starts_with_recommended_group():
-    path = engine.paths_for(P(), CAREERS_BY_ID["doctor"])[0]
+    path = pathways.paths_for(P(), CAREERS_BY_ID["doctor"])[0]
     assert path.steps == ("inter_bipc", "mbbs") and path.years == 7.5
 
 
 def test_class10_any_group_route_picks_group_by_strongest_subjects():
     strong_social = P(skills={"social": 5, "english": 5, "maths": 1, "biology": 1, "accounts": 1})
-    assert engine.paths_for(strong_social, CAREERS_BY_ID["journalist"])[0].steps[0] == "inter_hec"
-    assert engine.best_group(P(skills={"maths": 5, "physics": 5})) == "inter_mpc"
+    assert pathways.paths_for(strong_social, CAREERS_BY_ID["journalist"])[0].steps[0] == "inter_hec"
+    assert pathways.best_group(P(skills={"maths": 5, "physics": 5})) == "inter_mpc"
 
 
 def test_intermediate_group_closes_routes_needing_another_group():
     mec = parse_profile({"level": "intermediate", "group": "inter_mec"})
-    assert engine.paths_for(mec, CAREERS_BY_ID["doctor"]) == []
-    assert engine.paths_for(mec, CAREERS_BY_ID["chartered_accountant"])[0].continues
+    assert pathways.paths_for(mec, CAREERS_BY_ID["doctor"]) == []
+    assert pathways.paths_for(mec, CAREERS_BY_ID["chartered_accountant"])[0].continues
 
 
 def test_studying_adds_time_to_finish_current_course():
     studying = parse_profile({"level": "intermediate", "group": "inter_bipc", "status": "studying"})
     done = parse_profile({"level": "intermediate", "group": "inter_bipc", "status": "completed"})
     doctor = CAREERS_BY_ID["doctor"]
-    assert engine.paths_for(studying, doctor)[0].years == engine.paths_for(done, doctor)[0].years + 1
+    assert pathways.paths_for(studying, doctor)[0].years == pathways.paths_for(done, doctor)[0].years + 1
 
 
 def test_diploma_lateral_entry_into_btech():
-    path = engine.paths_for(parse_profile({"level": "diploma", "branch": "dip_ece"}),
+    path = pathways.paths_for(parse_profile({"level": "diploma", "branch": "dip_ece"}),
                             CAREERS_BY_ID["electronics_engineer"])[0]
     assert path.steps == ("btech_ece@lateral",) and path.years == 3 and path.continues
 
 
 def test_iti_can_go_to_diploma_or_open_schooling():
     iti = parse_profile({"level": "iti", "trade": "iti_mechanic"})
-    assert engine.paths_for(iti, CAREERS_BY_ID["mechanical_engineer"])[0].steps[0] == "dip_mech@lateral"
-    assert engine.paths_for(iti, CAREERS_BY_ID["hotel_manager"])[0].steps[0] == "nios_12"
-    assert engine.paths_for(iti, CAREERS_BY_ID["technician"])[0].steps == ()
+    assert pathways.paths_for(iti, CAREERS_BY_ID["mechanical_engineer"])[0].steps[0] == "dip_mech@lateral"
+    assert pathways.paths_for(iti, CAREERS_BY_ID["hotel_manager"])[0].steps[0] == "nios_12"
+    assert pathways.paths_for(iti, CAREERS_BY_ID["technician"])[0].steps == ()
 
 
 def test_graduate_uses_own_degree_or_any_degree_routes():
     bcom = parse_profile({"level": "degree", "degree": "bcom"})
-    assert engine.paths_for(bcom, CAREERS_BY_ID["financial_analyst"])[0].steps == ("mba",)
-    assert engine.paths_for(bcom, CAREERS_BY_ID["doctor"]) == []
+    assert pathways.paths_for(bcom, CAREERS_BY_ID["financial_analyst"])[0].steps == ("mba",)
+    assert pathways.paths_for(bcom, CAREERS_BY_ID["doctor"]) == []
     btech = parse_profile({"level": "working", "degree": "btech_cse"})
-    assert engine.paths_for(btech, CAREERS_BY_ID["software_developer"])[0].steps == ()
+    assert pathways.paths_for(btech, CAREERS_BY_ID["software_developer"])[0].steps == ()
 
 
 # --- fit components -------------------------------------------------------------------------------------
 def test_activity_fit_uses_holland_codes():
     helper = P(activities=["helping"])
-    assert engine.activity_fit(helper, CAREERS_BY_ID["social_worker"]) > engine.activity_fit(
+    assert scoring.activity_fit(helper, CAREERS_BY_ID["social_worker"]) > scoring.activity_fit(
         helper, CAREERS_BY_ID["chartered_accountant"])
-    assert engine.activity_fit(P(), CAREERS_BY_ID["nurse"]) == 0.0
-    assert engine.riasec_code(("helping", "drawing", "writing")).startswith("A")
+    assert scoring.activity_fit(P(), CAREERS_BY_ID["nurse"]) == 0.0
+    assert scoring.riasec_code(("helping", "drawing", "writing")).startswith("A")
 
 
 def test_domain_fit_rewards_primary_and_coverage():
     p = P(domains=["design", "tech"])
-    assert engine.domain_fit(p, CAREERS_BY_ID["ux_designer"]) == 1.0
-    assert engine.domain_fit(p, CAREERS_BY_ID["architect"]) < 1.0
-    assert engine.domain_fit(p, CAREERS_BY_ID["data_scientist"]) == pytest.approx(0.925)  # tech yes, science no
-    assert engine.domain_fit(P(domains=["engineering"]), CAREERS_BY_ID["architect"]) == engine.SECONDARY_DOMAIN_FIT
-    assert engine.domain_fit(p, CAREERS_BY_ID["lawyer"]) == 0.0
+    assert scoring.domain_fit(p, CAREERS_BY_ID["ux_designer"]) == 1.0
+    assert scoring.domain_fit(p, CAREERS_BY_ID["architect"]) < 1.0
+    assert scoring.domain_fit(p, CAREERS_BY_ID["data_scientist"]) == pytest.approx(0.925)  # tech yes, science no
+    assert scoring.domain_fit(P(domains=["engineering"]), CAREERS_BY_ID["architect"]) == scoring.SECONDARY_DOMAIN_FIT
+    assert scoring.domain_fit(p, CAREERS_BY_ID["lawyer"]) == 0.0
 
 
 def test_skill_fit_drops_with_gap_size():
     doctor = CAREERS_BY_ID["doctor"]
-    assert engine.skill_fit(P(skills={"biology": 5, "chemistry": 4, "empathy": 4}), doctor) == 1.0
-    assert engine.skill_fit(P(skills={"biology": 1, "chemistry": 4, "empathy": 4}), doctor) == pytest.approx(2 / 3)
+    assert scoring.skill_fit(P(skills={"biology": 5, "chemistry": 4, "empathy": 4}), doctor) == 1.0
+    assert scoring.skill_fit(P(skills={"biology": 1, "chemistry": 4, "empathy": 4}), doctor) == pytest.approx(2 / 3)
 
 
 def test_environment_fit_is_share_of_preferred_settings():
     p = P(environments=["studio", "remote"])
-    assert engine.environment_fit(p, CAREERS_BY_ID["ux_designer"]) == 1.0
-    assert engine.environment_fit(p, CAREERS_BY_ID["architect"]) == 0.5
+    assert scoring.environment_fit(p, CAREERS_BY_ID["ux_designer"]) == 1.0
+    assert scoring.environment_fit(p, CAREERS_BY_ID["architect"]) == 0.5
 
 
 def test_value_fit_for_early_earning_prefers_short_routes():
     p = P(priorities=["early_earning"])
-    short = engine.paths_for(p, CAREERS_BY_ID["technician"])[0]
-    long_ = engine.paths_for(p, CAREERS_BY_ID["doctor"])[0]
-    assert engine.value_fit(p, CAREERS_BY_ID["technician"], short) > engine.value_fit(p, CAREERS_BY_ID["doctor"], long_)
+    short = pathways.paths_for(p, CAREERS_BY_ID["technician"])[0]
+    long_ = pathways.paths_for(p, CAREERS_BY_ID["doctor"])[0]
+    technician, doctor = CAREERS_BY_ID["technician"], CAREERS_BY_ID["doctor"]
+    assert scoring.value_fit(p, technician, short) > scoring.value_fit(p, doctor, long_)
 
 
 # --- constraints --------------------------------------------------------------------------------------
 def test_constraints_lower_scores_and_add_caveats():
     base = {"domains": ["health"], "activities": ["helping"], "skills": {"biology": 5, "chemistry": 4, "empathy": 4}}
-    easy = engine.score_career(P(**base), CAREERS_BY_ID["doctor"])
-    hard = engine.score_career(P(**base, study_years="short", budget="low", marks="below_60"), CAREERS_BY_ID["doctor"])
+    easy = scoring.score_career(P(**base), CAREERS_BY_ID["doctor"])
+    hard = scoring.score_career(P(**base, study_years="short", budget="low", marks="below_60"), CAREERS_BY_ID["doctor"])
     assert hard.score < easy.score
-    text = " ".join(hard.caveats)
+    text = " ".join(explain.caveats(P(**base, study_years="short", budget="low", marks="below_60"), hard))
     assert "years of study" in text and "expensive" in text and "serious preparation" in text
 
 
 def test_scores_bounded_and_sorted(tech_profile):
-    ranked = engine.rank(parse_profile(tech_profile))
+    ranked = scoring.rank(parse_profile(tech_profile))
     scores = [m.score for m in ranked]
     assert scores == sorted(scores, reverse=True) and all(0 <= s <= 1 for s in scores)
 
 
 # --- goals ---------------------------------------------------------------------------------------------
 def test_goal_mentions_prefers_longest_keyword_and_whole_words():
-    assert engine.goal_mentions("help with sports injury recovery") == ["physiotherapist"]
-    assert engine.goal_mentions("I can do anything") == []          # "ca" must be a whole word
-    assert engine.goal_mentions("become a CA or a lawyer") == ["chartered_accountant", "lawyer"]
-    assert engine.goal_mentions("hotel management") == ["hotel_manager"]
+    assert scoring.goal_mentions("help with sports injury recovery") == ["physiotherapist"]
+    assert scoring.goal_mentions("I can do anything") == []          # "ca" must be a whole word
+    assert scoring.goal_mentions("become a CA or a lawyer") == ["chartered_accountant", "lawyer"]
+    assert scoring.goal_mentions("hotel management") == ["hotel_manager"]
 
 
 def test_named_goal_leads_when_it_fits(bipc_profile):
@@ -173,7 +174,7 @@ def test_by_field_differentiates_every_chosen_field():
 
 def test_by_field_without_chosen_fields_uses_strongest():
     result = engine.assess(P(activities=["fixing"]))
-    assert len(result["by_field"]) == engine.TOP_N
+    assert len(result["by_field"]) == scoring.TOP_N
 
 
 def test_every_match_is_explained(tech_profile):
