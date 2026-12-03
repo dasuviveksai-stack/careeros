@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CareerOS: a career counsellor for Indian students. Answer a short interview about where you are, what you want and what you know, and get a year-by-year plan across 50 careers in 13 fields.">
+  <meta name="theme-color" content="#111111">
+  <title>CareerOS – from career confusion to career clarity</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23d7263d'/%3E%3Crect x='7' y='8' width='12' height='4' fill='%23ffd23f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/logic.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="/" aria-label="CareerOS home">Career<span>OS</span></a>
+      <p class="masthead-tag">Career planning for students in India</p>
+      <p id="ai-status" class="ai-status" role="status">Checking counsellor…</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================================================ Intro -->
+    <section id="intro" class="intro" aria-labelledby="intro-title">
+      <div class="wrap">
+        <p class="kicker">From career confusion to career clarity</p>
+        <h1 id="intro-title">Know where you stand. See every road ahead. <mark>Choose with a plan.</mark></h1>
+        <p class="lede">Answer about 16 short questions on where you are now, what you want and what you already know. CareerOS checks which routes are still open from your stream, matches you to careers across 13 fields, and lays out the courses, entrance exams and years between you and your first job.</p>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-primary" id="start-btn">Start the interview</button>
+          <button type="button" class="btn btn-link" id="demo-btn">See an example student</button>
+          <button type="button" class="btn btn-link" id="resume-btn" hidden>Continue where you left off</button>
+        </div>
+
+        <ol class="steps-row" aria-label="How it works">
+          <li><span class="num">01</span><strong>Where you are</strong> Class 10, Intermediate (MPC, BiPC, MEC, CEC, HEC), Diploma, ITI, degree or working.</li>
+          <li><span class="num">02</span><strong>What you want and know</strong> Fields, activities you enjoy, priorities, and honest ratings of your subjects and strengths.</li>
+          <li><span class="num">03</span><strong>Your paths, year by year</strong> Your options after this stage, the best careers in each field, and a plan from today to the first job.</li>
+        </ol>
+
+        <dl class="coverage">
+          <div><dt>50</dt><dd>careers with real Indian entry routes</dd></div>
+          <div><dt>13</dt><dd>fields, from medicine and law to agriculture, defence and design</dd></div>
+          <div><dt>6</dt><dd>starting points: Class 10 to working</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================================ Interview -->
+    <section id="interview" class="interview" aria-labelledby="interview-title" hidden>
+      <div class="wrap interview-grid">
+        <aside class="parts" aria-label="Interview sections">
+          <h2 id="interview-title" class="parts-title">The interview</h2>
+          <ol id="parts-list" class="parts-list"></ol>
+          <div class="progress" id="progress" role="progressbar" aria-label="Interview progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <p class="progress-text" id="progress-text"></p>
+        </aside>
+
+        <form id="question-form" class="question" novalidate>
+          <p class="question-part" id="question-part"></p>
+          <div id="question-body"></div>
+          <p id="question-error" class="error" role="alert"></p>
+          <div class="question-nav">
+            <button type="button" class="btn btn-ghost" id="back-btn">Back</button>
+            <button type="button" class="btn btn-link" id="skip-btn" hidden>Skip this question</button>
+            <button type="submit" class="btn btn-primary" id="next-btn">Continue</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================ Review -->
+    <section id="review" class="review" aria-labelledby="review-title" hidden>
+      <div class="wrap narrow">
+        <p class="kicker">Before we plan</p>
+        <h2 id="review-title" tabindex="-1">Here is what you told us</h2>
+        <p class="lede">Check each answer. Anything wrong? Use Edit to change it, and the plan will follow.</p>
+        <div id="review-list" class="review-list"></div>
+        <div class="question-nav">
+          <button type="button" class="btn btn-ghost" id="review-back-btn">Back</button>
+          <button type="button" class="btn btn-primary" id="build-btn">Build my career plan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ Loading -->
+    <section id="loading" class="loading" hidden aria-labelledby="loading-title">
+      <div class="wrap narrow">
+        <h2 id="loading-title">Building your plan…</h2>
+        <p class="lede">Checking which routes are open from your stream, scoring 50 careers and asking the counsellor to explain them.</p>
+        <span class="loader" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- ============================================================ Results -->
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="wrap">
+        <header class="results-head">
+          <p class="kicker">Your career plan</p>
+          <h2 id="results-title" tabindex="-1">Your paths from here</h2>
+          <dl id="profile-summary" class="profile-summary"></dl>
+          <p id="confidence" class="confidence"></p>
+          <div class="results-actions">
+            <button type="button" class="btn btn-ghost" id="edit-btn">Edit my answers</button>
+            <button type="button" class="btn btn-ghost" id="print-btn">Print or save as PDF</button>
+            <button type="button" class="btn btn-link" id="restart-btn">Start over</button>
+          </div>
+        </header>
+
+        <section class="block counsellor" aria-labelledby="counsellor-title">
+          <h3 id="counsellor-title"><span class="block-num">01</span> Counsellor's summary <span id="ai-badge" class="tag"></span></h3>
+          <p id="summary-text" class="summary-text"></p>
+          <div id="goal-notes"></div>
+        </section>
+
+        <section class="block" aria-labelledby="options-title">
+          <h3 id="options-title"><span class="block-num">02</span> <span id="options-heading">Your options after this stage</span></h3>
+          <p class="block-help">The next course or step you can choose, and the careers each one leads to for someone like you.</p>
+          <ol id="next-options" class="options-list"></ol>
+        </section>
+
+        <section class="block" aria-labelledby="matches-title">
+          <h3 id="matches-title"><span class="block-num">03</span> Your best-fit careers, with a plan for each</h3>
+          <p class="block-help">Ranked by how well each career fits what you want, what you know and your limits. Open a plan to see every year from today.</p>
+          <div id="matches" class="matches"></div>
+        </section>
+
+        <section class="block" aria-labelledby="fields-title">
+          <h3 id="fields-title"><span class="block-num">04</span> Best careers in each field</h3>
+          <p class="block-help">So you can compare different fields side by side, not just one.</p>
+          <div id="by-field" class="by-field"></div>
+        </section>
+
+        <section class="block" aria-labelledby="whatif-title">
+          <h3 id="whatif-title"><span class="block-num">05</span> What if things change?</h3>
+          <p class="block-help">Change a limit and see how your top careers move.</p>
+          <form id="whatif-form" class="whatif-form">
+            <label for="wi-study_years">Years of study</label>
+            <select id="wi-study_years" name="study_years"></select>
+            <label for="wi-budget">Budget</label>
+            <select id="wi-budget" name="budget"></select>
+            <label for="wi-marks">Marks</label>
+            <select id="wi-marks" name="marks"></select>
+            <button type="submit" class="btn btn-primary">Compare</button>
+          </form>
+          <div id="whatif-result" class="whatif-result" aria-live="polite"></div>
+        </section>
+
+        <section class="block" aria-labelledby="sharpen-title" id="sharpen-block">
+          <h3 id="sharpen-title"><span class="block-num">06</span> Questions to sharpen your plan</h3>
+          <ul id="follow-ups" class="follow-ups"></ul>
+        </section>
+
+        <section class="block chat" aria-labelledby="chat-title">
+          <h3 id="chat-title"><span class="block-num">07</span> Ask the counsellor</h3>
+          <p class="block-help">Ask about entrance exams, routes, salaries, or how two careers compare. Answers use only your plan.</p>
+          <div id="suggestions" class="suggestions"></div>
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation with the counsellor"></div>
+          <form id="chat-form" class="chat-form">
+            <label for="chat-input" class="visually-hidden">Your question</label>
+            <input id="chat-input" name="message" type="text" maxlength="500" autocomplete="off" placeholder="e.g. What should I do this year?">
+            <button type="submit" class="btn btn-primary">Ask</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="error-panel" class="wrap narrow" hidden>
+      <p id="global-error" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>CareerOS matches careers with a transparent scoring engine; Google Gemini only explains the result. Salaries are indicative entry-level ranges in India. Always confirm exam dates and eligibility on official websites.</p>
+      <p>Your answers stay in this browser.</p>
+    </div>
+  </footer>
+</body>
+</html>

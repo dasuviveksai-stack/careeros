@@ -1,0 +1,548 @@
+[
+ {
+  "id": "h_bipc_dentist",
+  "domain": "Dentistry",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_bipc",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "fixing",
+    "helping"
+   ],
+   "skills": {
+    "biology": 4,
+    "chemistry": 4,
+    "hands_on": 5
+   },
+   "goal": "dentist"
+  },
+  "expect_top1": [
+   "dentist"
+  ],
+  "expect_route": "bds"
+ },
+ {
+  "id": "h_bipc_lab",
+  "domain": "Medical lab",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_bipc",
+   "marks": "60_75",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "experiments",
+    "organising"
+   ],
+   "priorities": [
+    "early_earning",
+    "security"
+   ],
+   "environments": [
+    "lab"
+   ],
+   "skills": {
+    "biology": 3,
+    "chemistry": 3,
+    "organisation": 5,
+    "empathy": 2,
+    "fitness": 2
+   },
+   "study_years": "short",
+   "budget": "low"
+  },
+  "expect_top1": [
+   "lab_technologist"
+  ]
+ },
+ {
+  "id": "h_bipc_diet",
+  "domain": "Nutrition",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_bipc",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "helping",
+    "writing"
+   ],
+   "skills": {
+    "biology": 3,
+    "chemistry": 3,
+    "communication": 4
+   },
+   "goal": "nutritionist for healthy eating"
+  },
+  "expect_top1": [
+   "nutritionist"
+  ]
+ },
+ {
+  "id": "h_hec_psych",
+  "domain": "Psychology",
+  "stream": "Intermediate HEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_hec",
+   "domains": [
+    "health",
+    "education"
+   ],
+   "activities": [
+    "helping",
+    "writing"
+   ],
+   "priorities": [
+    "helping"
+   ],
+   "skills": {
+    "english": 4,
+    "empathy": 5,
+    "communication": 4
+   },
+   "goal": "counsellor for students' mental health"
+  },
+  "expect_top1": [
+   "psychologist"
+  ],
+  "expect_route": "ba_psych"
+ },
+ {
+  "id": "h_mpc_isro",
+  "domain": "Research",
+  "stream": "Intermediate MPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_mpc",
+   "marks": "above_90",
+   "domains": [
+    "science"
+   ],
+   "activities": [
+    "experiments",
+    "puzzles"
+   ],
+   "environments": [
+    "lab"
+   ],
+   "skills": {
+    "maths": 5,
+    "physics": 5,
+    "problem_solving": 5
+   },
+   "goal": "scientist at ISRO"
+  },
+  "expect_top1": [
+   "research_scientist"
+  ],
+  "expect_route": "msc"
+ },
+ {
+  "id": "h_dip_eee_power",
+  "domain": "Electrical",
+  "stream": "Diploma EEE",
+  "profile": {
+   "level": "diploma",
+   "status": "completed",
+   "branch": "dip_eee",
+   "domains": [
+    "engineering"
+   ],
+   "activities": [
+    "fixing",
+    "experiments"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "environments": [
+    "site"
+   ],
+   "skills": {
+    "physics": 4,
+    "maths": 3,
+    "hands_on": 4
+   },
+   "goal": "work in a solar power plant"
+  },
+  "expect_top1": [
+   "electrical_engineer"
+  ]
+ },
+ {
+  "id": "h_mpc_merchant",
+  "domain": "Merchant navy",
+  "stream": "Intermediate MPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_mpc",
+   "domains": [
+    "defence"
+   ],
+   "activities": [
+    "outdoors",
+    "fixing"
+   ],
+   "priorities": [
+    "salary",
+    "abroad"
+   ],
+   "environments": [
+    "travel"
+   ],
+   "skills": {
+    "physics": 3,
+    "maths": 3,
+    "fitness": 5
+   },
+   "goal": "travel the sea on ships"
+  },
+  "expect_top1": [
+   "merchant_navy"
+  ]
+ },
+ {
+  "id": "h_cec_interior",
+  "domain": "Interior design",
+  "stream": "Intermediate CEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_cec",
+   "domains": [
+    "design"
+   ],
+   "activities": [
+    "drawing",
+    "business"
+   ],
+   "environments": [
+    "studio"
+   ],
+   "skills": {
+    "drawing": 4,
+    "creativity": 4,
+    "hands_on": 4
+   },
+   "goal": "home decor and interiors"
+  },
+  "expect_top1": [
+   "interior_designer"
+  ]
+ },
+ {
+  "id": "h_c10_anime",
+  "domain": "Animation",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "design",
+    "media"
+   ],
+   "activities": [
+    "drawing",
+    "computers",
+    "performing"
+   ],
+   "skills": {
+    "drawing": 4,
+    "creativity": 5,
+    "computers": 4
+   },
+   "goal": "make cartoons and anime"
+  },
+  "expect_top1": [
+   "animator"
+  ]
+ },
+ {
+  "id": "h_ba_painter",
+  "domain": "Fine arts",
+  "stream": "BA graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "ba_humanities",
+   "domains": [
+    "design"
+   ],
+   "activities": [
+    "drawing"
+   ],
+   "priorities": [
+    "creativity"
+   ],
+   "skills": {
+    "drawing": 5,
+    "creativity": 5,
+    "maths": 1
+   }
+  },
+  "expect_top1": [
+   "fine_artist",
+   "ux_designer"
+  ],
+  "expect_top3": [
+   "fine_artist"
+  ]
+ },
+ {
+  "id": "h_ba_writer",
+  "domain": "Writing",
+  "stream": "BA English graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "ba_humanities",
+   "domains": [
+    "media"
+   ],
+   "activities": [
+    "writing",
+    "performing"
+   ],
+   "priorities": [
+    "creativity"
+   ],
+   "environments": [
+    "remote"
+   ],
+   "skills": {
+    "english": 5,
+    "creativity": 4,
+    "computers": 3
+   },
+   "goal": "write stories and a blog"
+  },
+  "expect_top1": [
+   "content_creator"
+  ]
+ },
+ {
+  "id": "h_msc_lecturer",
+  "domain": "Higher education",
+  "stream": "B.Sc graduate",
+  "profile": {
+   "level": "working",
+   "degree": "bsc_science",
+   "domains": [
+    "education",
+    "science"
+   ],
+   "activities": [
+    "helping",
+    "puzzles",
+    "writing"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "skills": {
+    "communication": 4,
+    "problem_solving": 4,
+    "english": 4
+   },
+   "goal": "college lecturer"
+  },
+  "expect_top1": [
+   "professor"
+  ],
+  "expect_route": "pg_net"
+ },
+ {
+  "id": "h_bsc_ssc",
+  "domain": "Government jobs",
+  "stream": "B.Sc graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "bsc_science",
+   "domains": [
+    "law_gov"
+   ],
+   "activities": [
+    "organising",
+    "puzzles"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "skills": {
+    "maths": 4,
+    "english": 3,
+    "social": 3,
+    "organisation": 4
+   },
+   "study_years": "short",
+   "goal": "government job through SSC"
+  },
+  "expect_top1": [
+   "govt_officer"
+  ]
+ },
+ {
+  "id": "h_cec_hr",
+  "domain": "Human resources",
+  "stream": "Intermediate CEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_cec",
+   "domains": [
+    "business"
+   ],
+   "activities": [
+    "helping",
+    "leading",
+    "organising"
+   ],
+   "environments": [
+    "office"
+   ],
+   "skills": {
+    "communication": 4,
+    "empathy": 4,
+    "organisation": 4
+   },
+   "goal": "HR in a company"
+  },
+  "expect_top1": [
+   "hr_manager"
+  ]
+ },
+ {
+  "id": "h_cec_cabin",
+  "domain": "Airline services",
+  "stream": "Intermediate CEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_cec",
+   "domains": [
+    "hospitality"
+   ],
+   "activities": [
+    "helping",
+    "performing"
+   ],
+   "priorities": [
+    "abroad",
+    "early_earning"
+   ],
+   "environments": [
+    "travel"
+   ],
+   "skills": {
+    "communication": 5,
+    "english": 4,
+    "fitness": 4
+   },
+   "study_years": "short",
+   "goal": "air hostess"
+  },
+  "expect_top1": [
+   "cabin_crew"
+  ]
+ },
+ {
+  "id": "h_mba_manager",
+  "domain": "Management",
+  "stream": "B.Tech Mech graduate",
+  "profile": {
+   "level": "working",
+   "degree": "btech_mech",
+   "domains": [
+    "business"
+   ],
+   "activities": [
+    "leading",
+    "business"
+   ],
+   "priorities": [
+    "salary"
+   ],
+   "skills": {
+    "communication": 4,
+    "leadership": 4,
+    "accounts": 3
+   },
+   "goal": "MBA and become a manager"
+  },
+  "expect_top1": [
+   "business_manager"
+  ],
+  "expect_route": "mba"
+ },
+ {
+  "id": "h_iti_mechanic",
+  "domain": "ITI to diploma",
+  "stream": "ITI Fitter/Mechanic",
+  "profile": {
+   "level": "iti",
+   "status": "completed",
+   "trade": "iti_mechanic",
+   "domains": [
+    "engineering"
+   ],
+   "activities": [
+    "fixing",
+    "experiments"
+   ],
+   "skills": {
+    "hands_on": 5,
+    "physics": 4,
+    "maths": 3
+   },
+   "study_years": "long",
+   "goal": "become a mechanical engineer"
+  },
+  "expect_top1": [
+   "mechanical_engineer"
+  ],
+  "expect_route": "dip_mech@lateral"
+ },
+ {
+  "id": "h_btech_dev_job",
+  "domain": "Software (graduate)",
+  "stream": "B.Tech CSE graduate",
+  "profile": {
+   "level": "working",
+   "degree": "btech_cse",
+   "domains": [
+    "tech"
+   ],
+   "activities": [
+    "computers",
+    "fixing"
+   ],
+   "priorities": [
+    "salary"
+   ],
+   "skills": {
+    "computers": 4,
+    "maths": 3,
+    "problem_solving": 4
+   },
+   "goal": "software developer"
+  },
+  "expect_top1": [
+   "software_developer"
+  ]
+ }
+]

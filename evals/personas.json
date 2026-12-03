@@ -1,0 +1,1078 @@
+[
+ {
+  "id": "c10_future_doctor",
+  "domain": "Medicine",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "marks": "above_90",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "helping",
+    "experiments"
+   ],
+   "priorities": [
+    "helping",
+    "salary"
+   ],
+   "skills": {
+    "biology": 5,
+    "chemistry": 4,
+    "empathy": 4,
+    "maths": 3
+   },
+   "goal": "I want to become a doctor"
+  },
+  "expect_top1": [
+   "doctor"
+  ],
+  "expect_route": "mbbs"
+ },
+ {
+  "id": "bipc_nurse_abroad",
+  "domain": "Nursing",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_bipc",
+   "marks": "60_75",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "helping"
+   ],
+   "priorities": [
+    "abroad",
+    "security"
+   ],
+   "environments": [
+    "hospital"
+   ],
+   "skills": {
+    "biology": 3,
+    "empathy": 5,
+    "fitness": 4,
+    "chemistry": 2
+   },
+   "study_years": "medium",
+   "budget": "low"
+  },
+  "expect_top1": [
+   "nurse"
+  ],
+  "expect_route": "bsc_nursing"
+ },
+ {
+  "id": "bipc_pharma_chem",
+  "domain": "Pharmacy",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_bipc",
+   "domains": [
+    "health",
+    "science"
+   ],
+   "activities": [
+    "experiments",
+    "organising"
+   ],
+   "environments": [
+    "lab"
+   ],
+   "skills": {
+    "chemistry": 5,
+    "biology": 3,
+    "organisation": 4,
+    "empathy": 2
+   },
+   "goal": "work with medicines in pharma"
+  },
+  "expect_top1": [
+   "pharmacist"
+  ]
+ },
+ {
+  "id": "bipc_physio_sports",
+  "domain": "Physiotherapy",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_bipc",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "helping",
+    "outdoors"
+   ],
+   "skills": {
+    "biology": 4,
+    "empathy": 4,
+    "fitness": 5
+   },
+   "goal": "help athletes recover from sports injury"
+  },
+  "expect_top1": [
+   "physiotherapist"
+  ]
+ },
+ {
+  "id": "c10_animal_lover",
+  "domain": "Veterinary",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "agri",
+    "health"
+   ],
+   "activities": [
+    "helping",
+    "experiments",
+    "outdoors"
+   ],
+   "skills": {
+    "biology": 5,
+    "chemistry": 3,
+    "empathy": 5
+   },
+   "goal": "I love animals and want to treat them"
+  },
+  "expect_top1": [
+   "vet"
+  ],
+  "expect_route": "bvsc"
+ },
+ {
+  "id": "bipc_farmer_family",
+  "domain": "Agriculture",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_bipc",
+   "marks": "60_75",
+   "domains": [
+    "agri"
+   ],
+   "activities": [
+    "outdoors",
+    "experiments"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "environments": [
+    "outdoors"
+   ],
+   "skills": {
+    "biology": 4,
+    "chemistry": 3,
+    "hands_on": 4
+   },
+   "budget": "low"
+  },
+  "expect_top1": [
+   "agri_officer"
+  ],
+  "expect_route": "bsc_agri"
+ },
+ {
+  "id": "bipc_climate",
+  "domain": "Environment",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_bipc",
+   "domains": [
+    "agri",
+    "science"
+   ],
+   "activities": [
+    "experiments",
+    "outdoors",
+    "writing"
+   ],
+   "priorities": [
+    "helping"
+   ],
+   "skills": {
+    "biology": 4,
+    "chemistry": 3,
+    "problem_solving": 4
+   },
+   "goal": "fight climate change and pollution"
+  },
+  "expect_top1": [
+   "environmental_scientist"
+  ]
+ },
+ {
+  "id": "bipc_genetics_lab",
+  "domain": "Biotechnology",
+  "stream": "Intermediate BiPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_bipc",
+   "domains": [
+    "science"
+   ],
+   "activities": [
+    "experiments",
+    "puzzles"
+   ],
+   "environments": [
+    "lab"
+   ],
+   "skills": {
+    "biology": 5,
+    "chemistry": 4,
+    "problem_solving": 4,
+    "empathy": 2
+   }
+  },
+  "expect_top1": [
+   "biotechnologist"
+  ],
+  "expect_top3": [
+   "biotechnologist",
+   "pharmacist"
+  ]
+ },
+ {
+  "id": "mpc_coder",
+  "domain": "Software",
+  "stream": "Intermediate MPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_mpc",
+   "marks": "75_90",
+   "domains": [
+    "tech"
+   ],
+   "activities": [
+    "computers",
+    "puzzles"
+   ],
+   "priorities": [
+    "salary",
+    "abroad"
+   ],
+   "environments": [
+    "remote"
+   ],
+   "skills": {
+    "computers": 5,
+    "maths": 4,
+    "problem_solving": 4
+   }
+  },
+  "expect_top1": [
+   "software_developer",
+   "data_scientist"
+  ],
+  "expect_top3": [
+   "software_developer"
+  ],
+  "expect_route": "btech_cse"
+ },
+ {
+  "id": "btech_cse_ai",
+  "domain": "Data & AI",
+  "stream": "B.Tech CSE (final year)",
+  "profile": {
+   "level": "degree",
+   "status": "studying",
+   "degree": "btech_cse",
+   "domains": [
+    "tech",
+    "science"
+   ],
+   "activities": [
+    "computers",
+    "puzzles",
+    "experiments"
+   ],
+   "skills": {
+    "maths": 5,
+    "computers": 4,
+    "problem_solving": 5
+   },
+   "goal": "machine learning engineer"
+  },
+  "expect_top1": [
+   "data_scientist"
+  ]
+ },
+ {
+  "id": "dip_cse_hacker",
+  "domain": "Cybersecurity",
+  "stream": "Diploma Computer Engg.",
+  "profile": {
+   "level": "diploma",
+   "status": "studying",
+   "branch": "dip_cse",
+   "domains": [
+    "tech"
+   ],
+   "activities": [
+    "computers",
+    "puzzles"
+   ],
+   "skills": {
+    "computers": 4,
+    "problem_solving": 4,
+    "organisation": 4
+   },
+   "goal": "ethical hacking"
+  },
+  "expect_top1": [
+   "cybersecurity"
+  ],
+  "expect_route": "btech_cse@lateral"
+ },
+ {
+  "id": "dip_ece_chips",
+  "domain": "Electronics",
+  "stream": "Diploma ECE",
+  "profile": {
+   "level": "diploma",
+   "status": "completed",
+   "branch": "dip_ece",
+   "domains": [
+    "engineering"
+   ],
+   "activities": [
+    "fixing",
+    "experiments",
+    "puzzles"
+   ],
+   "environments": [
+    "lab"
+   ],
+   "skills": {
+    "maths": 4,
+    "physics": 4,
+    "problem_solving": 4,
+    "hands_on": 4
+   }
+  },
+  "expect_top1": [
+   "electronics_engineer"
+  ],
+  "expect_route": "btech_ece@lateral"
+ },
+ {
+  "id": "dip_mech_cars",
+  "domain": "Mechanical / Automobile",
+  "stream": "Diploma Mechanical",
+  "profile": {
+   "level": "diploma",
+   "status": "completed",
+   "branch": "dip_mech",
+   "domains": [
+    "engineering"
+   ],
+   "activities": [
+    "fixing",
+    "experiments"
+   ],
+   "environments": [
+    "site"
+   ],
+   "skills": {
+    "physics": 4,
+    "maths": 3,
+    "hands_on": 5
+   },
+   "goal": "design electric vehicles and engines"
+  },
+  "expect_top1": [
+   "mechanical_engineer"
+  ]
+ },
+ {
+  "id": "mpc_builder",
+  "domain": "Civil engineering",
+  "stream": "Intermediate MPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_mpc",
+   "domains": [
+    "engineering"
+   ],
+   "activities": [
+    "fixing",
+    "outdoors",
+    "leading"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "environments": [
+    "site",
+    "outdoors"
+   ],
+   "skills": {
+    "maths": 3,
+    "physics": 3,
+    "hands_on": 4,
+    "leadership": 4
+   }
+  },
+  "expect_top1": [
+   "civil_engineer"
+  ]
+ },
+ {
+  "id": "c10_sketch_buildings",
+  "domain": "Architecture",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "design",
+    "engineering"
+   ],
+   "activities": [
+    "drawing",
+    "puzzles"
+   ],
+   "environments": [
+    "studio"
+   ],
+   "skills": {
+    "drawing": 5,
+    "maths": 4,
+    "creativity": 5
+   },
+   "goal": "architecture"
+  },
+  "expect_top1": [
+   "architect"
+  ],
+  "expect_route": "barch"
+ },
+ {
+  "id": "iti_electrician_job",
+  "domain": "Technician",
+  "stream": "ITI Electrician",
+  "profile": {
+   "level": "iti",
+   "status": "completed",
+   "trade": "iti_electrician",
+   "marks": "60_75",
+   "domains": [
+    "engineering"
+   ],
+   "activities": [
+    "fixing"
+   ],
+   "priorities": [
+    "early_earning",
+    "security"
+   ],
+   "skills": {
+    "hands_on": 5,
+    "physics": 3,
+    "organisation": 3,
+    "maths": 2
+   },
+   "study_years": "short",
+   "budget": "low"
+  },
+  "expect_top1": [
+   "technician"
+  ]
+ },
+ {
+  "id": "mec_ca",
+  "domain": "Chartered Accountancy",
+  "stream": "Intermediate MEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_mec",
+   "marks": "75_90",
+   "domains": [
+    "commerce"
+   ],
+   "activities": [
+    "organising",
+    "puzzles"
+   ],
+   "priorities": [
+    "salary"
+   ],
+   "skills": {
+    "accounts": 5,
+    "maths": 4,
+    "organisation": 4
+   }
+  },
+  "expect_top1": [
+   "chartered_accountant"
+  ],
+  "expect_route": "ca"
+ },
+ {
+  "id": "bcom_bank_job",
+  "domain": "Banking",
+  "stream": "B.Com graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "bcom",
+   "domains": [
+    "commerce"
+   ],
+   "activities": [
+    "organising"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "environments": [
+    "office"
+   ],
+   "skills": {
+    "maths": 4,
+    "english": 3,
+    "organisation": 4,
+    "accounts": 3
+   },
+   "study_years": "short"
+  },
+  "expect_top1": [
+   "bank_officer"
+  ],
+  "expect_route": "bank_exam"
+ },
+ {
+  "id": "cec_stock_market",
+  "domain": "Finance",
+  "stream": "Intermediate CEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_cec",
+   "domains": [
+    "commerce",
+    "business"
+   ],
+   "activities": [
+    "puzzles",
+    "organising",
+    "business"
+   ],
+   "priorities": [
+    "salary"
+   ],
+   "skills": {
+    "maths": 4,
+    "accounts": 4,
+    "problem_solving": 4
+   },
+   "goal": "work in the stock market"
+  },
+  "expect_top1": [
+   "financial_analyst"
+  ]
+ },
+ {
+  "id": "hec_economy",
+  "domain": "Economics & policy",
+  "stream": "Intermediate HEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_hec",
+   "domains": [
+    "commerce",
+    "law_gov"
+   ],
+   "activities": [
+    "writing",
+    "puzzles"
+   ],
+   "skills": {
+    "accounts": 4,
+    "maths": 4,
+    "english": 4,
+    "social": 4
+   },
+   "goal": "become an economist"
+  },
+  "expect_top1": [
+   "economist"
+  ]
+ },
+ {
+  "id": "bba_founder",
+  "domain": "Entrepreneurship",
+  "stream": "BBA (studying)",
+  "profile": {
+   "level": "degree",
+   "status": "studying",
+   "degree": "bba",
+   "domains": [
+    "business"
+   ],
+   "activities": [
+    "business",
+    "leading"
+   ],
+   "priorities": [
+    "own_business"
+   ],
+   "skills": {
+    "leadership": 5,
+    "creativity": 4,
+    "communication": 4
+   }
+  },
+  "expect_top1": [
+   "entrepreneur"
+  ]
+ },
+ {
+  "id": "ba_social_media",
+  "domain": "Digital marketing",
+  "stream": "BA graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "ba_humanities",
+   "domains": [
+    "business",
+    "media"
+   ],
+   "activities": [
+    "performing",
+    "leading",
+    "computers"
+   ],
+   "environments": [
+    "remote"
+   ],
+   "skills": {
+    "communication": 4,
+    "creativity": 4,
+    "computers": 3
+   },
+   "goal": "social media marketing"
+  },
+  "expect_top1": [
+   "digital_marketer"
+  ]
+ },
+ {
+  "id": "hec_clat",
+  "domain": "Law",
+  "stream": "Intermediate HEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_hec",
+   "marks": "75_90",
+   "domains": [
+    "law_gov"
+   ],
+   "activities": [
+    "leading",
+    "writing"
+   ],
+   "skills": {
+    "english": 5,
+    "communication": 5,
+    "problem_solving": 4
+   },
+   "goal": "become a lawyer"
+  },
+  "expect_top1": [
+   "lawyer"
+  ],
+  "expect_route": "ballb"
+ },
+ {
+  "id": "ba_history_upsc",
+  "domain": "Civil services",
+  "stream": "BA History graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "ba_humanities",
+   "domains": [
+    "law_gov"
+   ],
+   "activities": [
+    "serving",
+    "leading",
+    "writing"
+   ],
+   "priorities": [
+    "helping",
+    "security"
+   ],
+   "skills": {
+    "social": 5,
+    "english": 4,
+    "leadership": 4
+   },
+   "goal": "IAS officer"
+  },
+  "expect_top1": [
+   "civil_servant"
+  ],
+  "expect_route": "upsc"
+ },
+ {
+  "id": "c10_army",
+  "domain": "Defence",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "defence"
+   ],
+   "activities": [
+    "outdoors",
+    "serving",
+    "leading"
+   ],
+   "priorities": [
+    "security"
+   ],
+   "skills": {
+    "fitness": 5,
+    "leadership": 4,
+    "maths": 3
+   },
+   "budget": "low"
+  },
+  "expect_top1": [
+   "defence_officer"
+  ],
+  "expect_route": "nda"
+ },
+ {
+  "id": "mpc_pilot",
+  "domain": "Aviation",
+  "stream": "Intermediate MPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_mpc",
+   "domains": [
+    "defence"
+   ],
+   "activities": [
+    "outdoors",
+    "computers"
+   ],
+   "priorities": [
+    "salary",
+    "abroad"
+   ],
+   "environments": [
+    "travel"
+   ],
+   "skills": {
+    "physics": 4,
+    "maths": 4,
+    "fitness": 4
+   },
+   "budget": "high",
+   "goal": "become a pilot"
+  },
+  "expect_top1": [
+   "pilot"
+  ],
+  "expect_route": "cpl"
+ },
+ {
+  "id": "bdes_aspirant_ux",
+  "domain": "UI/UX design",
+  "stream": "Intermediate MPC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_mpc",
+   "domains": [
+    "design",
+    "tech"
+   ],
+   "activities": [
+    "drawing",
+    "computers"
+   ],
+   "environments": [
+    "studio",
+    "remote"
+   ],
+   "skills": {
+    "drawing": 4,
+    "creativity": 5,
+    "computers": 4
+   }
+  },
+  "expect_top1": [
+   "ux_designer"
+  ],
+  "expect_top3": [
+   "ux_designer",
+   "animator"
+  ]
+ },
+ {
+  "id": "c10_fashion",
+  "domain": "Fashion design",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "design"
+   ],
+   "activities": [
+    "drawing",
+    "business"
+   ],
+   "priorities": [
+    "creativity",
+    "own_business"
+   ],
+   "skills": {
+    "drawing": 4,
+    "creativity": 5,
+    "hands_on": 4
+   },
+   "goal": "fashion designer with my own boutique"
+  },
+  "expect_top1": [
+   "fashion_designer"
+  ],
+  "expect_route": "bfd"
+ },
+ {
+  "id": "hec_journalist",
+  "domain": "Journalism",
+  "stream": "Intermediate HEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "studying",
+   "group": "inter_hec",
+   "domains": [
+    "media"
+   ],
+   "activities": [
+    "writing",
+    "performing"
+   ],
+   "skills": {
+    "english": 5,
+    "communication": 4,
+    "social": 4
+   },
+   "goal": "news reporter"
+  },
+  "expect_top1": [
+   "journalist"
+  ],
+  "expect_route": "ba_journalism"
+ },
+ {
+  "id": "bsc_teacher",
+  "domain": "School teaching",
+  "stream": "B.Sc graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "bsc_science",
+   "domains": [
+    "education"
+   ],
+   "activities": [
+    "helping",
+    "writing"
+   ],
+   "priorities": [
+    "security",
+    "helping"
+   ],
+   "environments": [
+    "classroom"
+   ],
+   "skills": {
+    "english": 3,
+    "communication": 4,
+    "empathy": 4
+   }
+  },
+  "expect_top1": [
+   "teacher"
+  ],
+  "expect_route": "bed"
+ },
+ {
+  "id": "hec_ngo",
+  "domain": "Social work",
+  "stream": "Intermediate HEC",
+  "profile": {
+   "level": "intermediate",
+   "status": "completed",
+   "group": "inter_hec",
+   "domains": [
+    "education"
+   ],
+   "activities": [
+    "helping",
+    "serving"
+   ],
+   "priorities": [
+    "helping"
+   ],
+   "skills": {
+    "empathy": 5,
+    "communication": 4
+   },
+   "goal": "work for an NGO in villages"
+  },
+  "expect_top1": [
+   "social_worker"
+  ],
+  "expect_route": "bsw"
+ },
+ {
+  "id": "c10_chef",
+  "domain": "Hotel management",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "hospitality"
+   ],
+   "activities": [
+    "fixing",
+    "leading",
+    "helping"
+   ],
+   "environments": [
+    "travel"
+   ],
+   "skills": {
+    "communication": 4,
+    "hands_on": 4,
+    "leadership": 3
+   },
+   "goal": "chef in a big hotel"
+  },
+  "expect_top1": [
+   "hotel_manager"
+  ],
+  "expect_route": "bhm"
+ },
+ {
+  "id": "c10_cricket",
+  "domain": "Sports",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10",
+   "domains": [
+    "hospitality",
+    "education"
+   ],
+   "activities": [
+    "outdoors",
+    "helping"
+   ],
+   "skills": {
+    "fitness": 5,
+    "communication": 3,
+    "leadership": 4
+   },
+   "goal": "cricket coach"
+  },
+  "expect_top1": [
+   "sports_coach"
+  ]
+ },
+ {
+  "id": "iti_to_hotel",
+  "domain": "ITI → hospitality",
+  "stream": "ITI Fitter/Mechanic",
+  "profile": {
+   "level": "iti",
+   "status": "completed",
+   "trade": "iti_mechanic",
+   "domains": [
+    "hospitality"
+   ],
+   "activities": [
+    "helping",
+    "leading"
+   ],
+   "environments": [
+    "travel"
+   ],
+   "skills": {
+    "communication": 4,
+    "hands_on": 4,
+    "leadership": 3
+   },
+   "goal": "work as a chef in hotels"
+  },
+  "expect_top1": [
+   "hotel_manager"
+  ],
+  "expect_route": "nios_12"
+ },
+ {
+  "id": "bcom_wants_doctor",
+  "domain": "Unreachable goal",
+  "stream": "B.Com graduate",
+  "profile": {
+   "level": "degree",
+   "status": "completed",
+   "degree": "bcom",
+   "domains": [
+    "health"
+   ],
+   "activities": [
+    "helping",
+    "organising"
+   ],
+   "skills": {
+    "communication": 4,
+    "organisation": 4,
+    "empathy": 4
+   },
+   "goal": "doctor"
+  },
+  "expect_top1": [
+   "hospital_admin",
+   "psychologist"
+  ],
+  "expect_goal_check": "doctor"
+ },
+ {
+  "id": "totally_unsure",
+  "domain": "Needs more info",
+  "stream": "Class 10",
+  "profile": {
+   "level": "class10"
+  },
+  "expect_top1": [],
+  "expect_status": "needs_more_info"
+ }
+]
