@@ -5,6 +5,7 @@ description = "AI-powered career assistant: from career confusion to career clar
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
+dependencies = ["Flask>=3.0,<4"]
 
 [tool.ruff]
 line-length = 120
@@ -28,3 +29,7 @@ branch = true
 [tool.coverage.report]
 fail_under = 90
 show_missing = true
+
+[tool.setuptools]
+packages = ["app"]
+py-modules = ["wsgi"]
