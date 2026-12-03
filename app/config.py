@@ -37,5 +37,6 @@ class Config:
             gemini_model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
             rate_limit_capacity=int(os.environ.get("RATE_LIMIT_CAPACITY", "20")),
             rate_limit_refill=float(os.environ.get("RATE_LIMIT_REFILL_PER_SEC", "0.5")),
-            trust_proxy=os.environ.get("TRUST_PROXY", "").lower() in TRUTHY,
+            # Behind a reverse proxy (Cloud Run, Vercel) the real client IP is in X-Forwarded-For.
+            trust_proxy=os.environ.get("TRUST_PROXY", "").lower() in TRUTHY or os.environ.get("VERCEL") == "1",
         )
